@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 /** Shared download/instructions shell. Starters, contracts and diagrams stay task-specific. */
@@ -10,18 +10,30 @@ export default function CodingExercise({
   renderExample,
   className = '',
   collapsible = false,
+  focused = false,
 }) {
   const { language } = useLanguage()
   const labels = translations[language]
   const id = useId()
+  const task = useRef(null)
+  useEffect(() => {
+    if (!focused) return
+    const element = task.current
+    if (collapsible) element.open = true
+    element.querySelector(collapsible ? 'summary' : 'h2').focus({ preventScroll: true })
+    element.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [focused, collapsible])
   const content = (
     <section
+      ref={collapsible ? null : task}
       className={`lab-shell coding-exercise ${className}`}
       data-coding-algorithm={algorithm}
       data-coding-exercise={folder}
       aria-labelledby={`${id}-title`}
     >
-      <h2 id={`${id}-title`}>{labels.title}</h2>
+      <h2 id={`${id}-title`} tabIndex={focused && !collapsible ? -1 : undefined}>
+        {labels.title}
+      </h2>
       <p>{labels.intro}</p>
       <p className="coding-note">{labels.rules[1]}</p>
       <div className="coding-task-example">
@@ -120,7 +132,7 @@ export default function CodingExercise({
     </section>
   )
   return collapsible ? (
-    <details className="coding-task-disclosure" data-coding-task={folder}>
+    <details ref={task} className="coding-task-disclosure" data-coding-task={folder}>
       <summary>{labels.title}</summary>
       {content}
     </details>

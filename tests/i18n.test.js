@@ -12,6 +12,7 @@ import {
 } from '../src/i18n/index.js'
 import { createBfsSteps, createDfsSteps, graphNodes } from '../src/utils/graphAlgorithms.js'
 import { javaExamples } from '../src/data/javaExamples.js'
+import { traJavaExamples } from '../src/data/traJavaExamples.js'
 import { handoutSections } from '../src/data/handout.js'
 import { recursionTheory } from '../src/i18n/recursionTheory.js'
 import { recursionTracing } from '../src/i18n/recursionTracing.js'
@@ -153,14 +154,15 @@ test('language choices persist and invalid or inaccessible storage falls back to
 
 test('every lesson has a handout reference and every practical lesson has runnable examples', () => {
   assert.deepEqual(Object.keys(handoutSections).sort(), topics.map(topic => topic.id).sort())
+  const examples = [...javaExamples, ...traJavaExamples]
   for (const topic of topics.filter(topic => topic.id !== 'overview')) {
     assert.ok(
-      javaExamples.some(example => example.topics.includes(topic.id)),
+      examples.some(example => example.topics.includes(topic.id)),
       topic.id,
     )
   }
   const ids = new Set(topics.map(topic => topic.id))
-  for (const example of javaExamples) {
+  for (const example of examples) {
     for (const topicId of example.topics) {
       assert.ok(ids.has(topicId), topicId)
     }

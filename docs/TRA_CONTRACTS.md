@@ -4,7 +4,7 @@ Verified on 19 November 2026 against the supplied binary, its bundled Javadoc an
 
 ## Short teaching examples (23 November 2026)
 
-The student catalogue now contains 52 independent lessons under `src/tra-examples/lessons`, grouped by a single operation or algorithm step. The original sixteen root-level Java files are technical references only. Algorithm contracts in the historical stage notes below apply to those references; do not copy their stronger input checks, preserved-colour guarantees or optimised bounds onto the shorter versions.
+The student catalogue now contains 54 independent lessons under `src/tra-examples/lessons`, grouped by a single operation or algorithm step. The original sixteen root-level Java files are technical references only. Algorithm contracts in the historical stage notes below apply to those references; do not copy their stronger input checks, preserved-colour guarantees or optimised bounds onto the shorter versions.
 
 Each lesson has an explicit input condition and a main method that creates it. Basic DFS owns a visited map. Colour DFS/BFS, full DFS, cycle detection, topological sorting and Prim may change colours; main initialises them where needed. The tin/low teaching files own resettable clocks/maps. Other auxiliary data uses actual Vertex identity, not labels. Matrix inputs use an explicitly ordered list of all vertices once.
 

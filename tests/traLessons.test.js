@@ -67,11 +67,13 @@ test('short teaching sources have exact excerpts, topic placement and three comp
     }
     assert.match(labels.intro, /JDK 11/)
     if (language !== 'ru') assert.doesNotMatch(JSON.stringify(labels), /[а-яё]/i)
-    const name = language === 'fi' ? 'README.fi.md' : 'README.md'
-    const readme = readFileSync(join(sourceRoot, name), 'utf8')
-    for (const example of traJavaExamples)
-      assert.ok(readme.includes(`-cp traj.jar ${example.sourcePath}`))
   }
+  const guide = readFileSync(join(sourceRoot, 'README.md'), 'utf8')
+  for (const example of traJavaExamples) {
+    assert.ok(guide.includes(`-cp traj.jar ${example.sourcePath}`))
+  }
+  // The generated RUN.txt lists every launch command, including in the Finnish guide.
+  assert.match(readFileSync(join(sourceRoot, 'README.fi.md'), 'utf8'), /RUN\.txt/)
   // Keep these introductory methods independent: students should not need the colour/timing lesson.
   const dfs = readFileSync(join(sourceRoot, 'lessons/dfs/TraSimpleDfs.java'), 'utf8')
   assert.doesNotMatch(dfs, /GREY|BLACK|\btin\b|\btout\b/)

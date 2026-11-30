@@ -1,6 +1,28 @@
 // Independent Java 11 lessons, in recommended learning order.
 export const traJavaExamples = [
   {
+    id: 'designShortestPath',
+    className: 'TraDesignShortestPath',
+    group: 'design',
+    topics: ['algorithm-design'],
+    primaryTopics: ['algorithm-design'],
+    sourcePath: 'lessons/design/TraDesignShortestPath.java',
+    diagram: '0 → 1, 2, 3\n1 → 2, 3 → 2\n4',
+    advanced: false,
+    output: '0 -> 2: [0, 2]\n0 -> 4: []\n0 -> 0: [0]',
+  },
+  {
+    id: 'designReachableCount',
+    className: 'TraDesignReachableCount',
+    group: 'design',
+    topics: ['algorithm-design'],
+    primaryTopics: ['algorithm-design'],
+    sourcePath: 'lessons/design/TraDesignReachableCount.java',
+    diagram: '0 → 1, 2, 3\n1 → 2, 2 → 0, 3 → 2\n4',
+    advanced: false,
+    output: 'Reachable from 0: 4',
+  },
+  {
     id: 'createGraph',
     className: 'TraCreateGraph',
     group: 'basics',

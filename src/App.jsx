@@ -24,6 +24,7 @@ const GraphCodingExercise = lazy(() => import('./components/GraphCodingExercise.
 const TreeCodingExercise = lazy(() => import('./components/TreeCodingExercise.jsx'))
 const GraphBasicsLesson = lazy(() => import('./components/GraphBasicsLesson.jsx'))
 const GraphApplicationsLab = lazy(() => import('./components/GraphApplicationsLab.jsx'))
+const AlgorithmDesignLesson = lazy(() => import('./components/AlgorithmDesignLesson.jsx'))
 
 // Inline code stays text, including Java generics such as List<T>.
 function InlineText({ children }) {
@@ -60,7 +61,7 @@ function SortingTable() {
   )
 }
 
-function Lesson({ topic, onOpen }) {
+function Lesson({ topic, onOpen, exercise }) {
   const { text } = useLanguage()
   const { id } = topic
   const page = text.pages[id]
@@ -79,17 +80,23 @@ function Lesson({ topic, onOpen }) {
         <p>{page.intro}</p>
       </header>
       <div className="handout-reference">
-        <strong>{text.ui.handout}</strong>
-        <span>
-          {handout.filename}
-          {handout.author && (
-            <>
-              {' '}
-              · {text.ui.materialAuthor}: {handout.author}
-            </>
-          )}{' '}
-          · § {reference.section} · {text.ui.handoutPages} {reference.pages}
-        </span>
+        {reference.supplementary ? (
+          <strong>{text.algorithmDesign.supplementary}</strong>
+        ) : (
+          <>
+            <strong>{text.ui.handout}</strong>
+            <span>
+              {handout.filename}
+              {handout.author && (
+                <>
+                  {' '}
+                  · {text.ui.materialAuthor}: {handout.author}
+                </>
+              )}{' '}
+              · § {reference.section} · {text.ui.handoutPages} {reference.pages}
+            </span>
+          </>
+        )}
       </div>
 
       {id === 'overview' && (
@@ -104,6 +111,11 @@ function Lesson({ topic, onOpen }) {
             </button>
           ))}
         </div>
+      )}
+      {id === 'algorithm-design' && (
+        <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
+          <AlgorithmDesignLesson onOpen={onOpen} />
+        </Suspense>
       )}
       {id === 'complexity' && <ComplexityLab />}
       {id === 'trees' && (
@@ -130,8 +142,10 @@ function Lesson({ topic, onOpen }) {
       )}
       {(id === 'graph-dfs' || id === 'graph-bfs') && (
         <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
-          <GraphCodingExercise task={id === 'graph-bfs' ? 'bfs' : 'dfs'} />
-          {id === 'graph-bfs' && <GraphCodingExercise task="bfsPath" collapsible />}
+          <GraphCodingExercise task={id === 'graph-bfs' ? 'bfs' : 'dfs'} exercise={exercise} />
+          {id === 'graph-bfs' && (
+            <GraphCodingExercise task="bfsPath" exercise={exercise} collapsible />
+          )}
         </Suspense>
       )}
 
@@ -146,7 +160,7 @@ function Lesson({ topic, onOpen }) {
           <GraphCodingExercise task="components" collapsible />
         </Suspense>
       )}
-      {id !== 'recursion' && (
+      {page.cards.length > 0 && id !== 'recursion' && (
         <div className={grid}>
           {page.cards.map(([title, body], index) => (
             <ConceptCard
@@ -194,7 +208,7 @@ function Lesson({ topic, onOpen }) {
           <button onClick={() => onOpen('graph-bfs')}>{text.ui.goBfs}</button>
         </div>
       )}
-      {id !== 'overview' && (
+      {!['overview', 'algorithm-design'].includes(id) && (
         <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
           {hasPrimaryTraExamples(id) && <TraJavaExamples topicId={id} />}
           <JavaExamples topicId={id} />
@@ -224,19 +238,20 @@ function Lesson({ topic, onOpen }) {
 
 export default function App() {
   const { text } = useLanguage()
-  const [active, setActive] = useState(() => location.hash.slice(1) || 'overview')
+  const [route, setRoute] = useState(() => location.hash.slice(1) || 'overview')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, exercise] = route.split('/')
   const current = topics.find(topic => topic.id === active) ?? topics[0]
 
   function open(id) {
-    setActive(id)
+    setRoute(id)
     location.hash = id
     setMenuOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (!id.includes('/')) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   useEffect(() => {
-    const handleHash = () => setActive(location.hash.slice(1) || 'overview')
+    const handleHash = () => setRoute(location.hash.slice(1) || 'overview')
     window.addEventListener('hashchange', handleHash)
     return () => window.removeEventListener('hashchange', handleHash)
   }, [])
@@ -264,7 +279,7 @@ export default function App() {
           <LanguageSwitcher />
         </div>
         <div className="content-inner">
-          <Lesson key={current.id} topic={current} onOpen={open} />
+          <Lesson key={current.id} topic={current} onOpen={open} exercise={exercise} />
         </div>
         <footer>
           <p>

@@ -4,8 +4,10 @@ import { sortingTranslations } from './sorting.js'
 import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
+import { algorithmDesignTranslations } from './algorithmDesign.js'
 
 const base = {
+  algorithmDesign: algorithmDesignTranslations.fi,
   recursion: recursionTranslations.fi,
   examples: recursionTranslations.fi.examples,
   heap: heapTranslations.fi,
@@ -61,6 +63,7 @@ const base = {
   groups: ['Perusteet', 'Lineaariset rakenteet', 'Puut', 'Algoritmit', 'Verkot', 'Java'],
   topics: [
     ['DSA2-oppimiskartta', 'Mitä opiskella ja miksi'],
+    algorithmDesignTranslations.fi.topic,
     ['Aikavaativuus', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.fi.topic,
     ['Järjestetyt listat', 'Kaksi osoitinta, yhdiste ilman sort/set/map-operaatioita'],
@@ -75,6 +78,7 @@ const base = {
     ['DSA2:n Java-työkalut', 'Iterator, Comparable, Comparator, geneerisyys'],
   ],
   roadmap: [
+    algorithmDesignTranslations.fi.roadmap,
     ['Aikavaativuus', 'Opi tunnistamaan silmukoiden ja operaatioiden kustannus.'],
     ['Lineaariset rakenteet', 'Kaksi osoitinta, listat, joukot ja hakurakenteet.'],
     recursionTranslations.fi.roadmap,
@@ -83,6 +87,7 @@ const base = {
     ['Verkot', 'Verkon esitys, DFS, BFS ja niiden sovellukset.'],
   ],
   pages: {
+    'algorithm-design': algorithmDesignTranslations.fi.page,
     recursion: recursionTranslations.fi.page,
     overview: {
       title: 'Ymmärrä algoritmi ulkoa opettelun sijaan',

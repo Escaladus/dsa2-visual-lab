@@ -80,6 +80,32 @@ function ExampleCard({ example, initiallyOpen, labels, text }) {
   )
 }
 
+export function TraJavaExample({ id, initiallyOpen = false }) {
+  const { language, text } = useLanguage()
+  const example = traJavaExamples.find(item => item.id === id)
+  return (
+    <ExampleCard
+      example={example}
+      initiallyOpen={initiallyOpen}
+      labels={traJavaExampleTranslations[language]}
+      text={text}
+    />
+  )
+}
+
+export function TraExamplesDownload() {
+  const { language } = useLanguage()
+  return (
+    <a
+      className="java-download tra-kit-download"
+      href={`${import.meta.env.BASE_URL}examples/tra-graphs.zip`}
+      download="tra-graphs.zip"
+    >
+      {traJavaExampleTranslations[language].download}
+    </a>
+  )
+}
+
 export default function TraJavaExamples({ topicId }) {
   const { language, text } = useLanguage()
   const labels = traJavaExampleTranslations[language]
@@ -103,13 +129,7 @@ export default function TraJavaExamples({ topicId }) {
     >
       <h2 id={`${id}-title`}>{labels.title}</h2>
       <p className="java-note tra-java-note">{labels.intro}</p>
-      <a
-        className="java-download tra-kit-download"
-        href={`${import.meta.env.BASE_URL}examples/tra-graphs.zip`}
-        download="tra-graphs.zip"
-      >
-        {labels.download}
-      </a>
+      <TraExamplesDownload />
       <details className="java-lesson-setup">
         <summary>{labels.setupTitle}</summary>
         <p className="java-note">{labels.setup}</p>

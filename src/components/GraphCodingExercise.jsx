@@ -133,13 +133,14 @@ function ExampleGraph({ id, label, example }) {
   )
 }
 
-export default function GraphCodingExercise({ task = 'dfs', collapsible = false }) {
+export default function GraphCodingExercise({ task = 'dfs', collapsible = false, exercise }) {
   const settings = codingTasks[task]
   return (
     <CodingExercise
       {...settings}
       className="graph-coding-exercise"
       collapsible={collapsible}
+      focused={exercise === settings.folder}
       renderExample={({ id, label }) => (
         <ExampleGraph id={id} label={label} example={settings.example} />
       )}

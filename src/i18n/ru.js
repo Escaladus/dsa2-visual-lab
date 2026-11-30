@@ -4,8 +4,10 @@ import { sortingTranslations } from './sorting.js'
 import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
+import { algorithmDesignTranslations } from './algorithmDesign.js'
 
 const base = {
+  algorithmDesign: algorithmDesignTranslations.ru,
   recursion: recursionTranslations.ru,
   examples: recursionTranslations.ru.examples,
   heap: heapTranslations.ru,
@@ -61,6 +63,7 @@ const base = {
   groups: ['Основа', 'Линейные структуры', 'Деревья', 'Алгоритмы', 'Графы', 'Java'],
   topics: [
     ['Карта DSA2', 'Что и зачем учить'],
+    algorithmDesignTranslations.ru.topic,
     ['Временная сложность', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.ru.topic,
     ['Отсортированные списки', 'Два указателя, union без sort/set/map'],
@@ -75,6 +78,7 @@ const base = {
     ['Java-инструменты DSA2', 'Iterator, Comparable, Comparator, generics'],
   ],
   roadmap: [
+    algorithmDesignTranslations.ru.roadmap,
     ['Сложность', 'Научись видеть стоимость циклов и операций.'],
     ['Линейные структуры', 'Два указателя, списки, множества, map.'],
     recursionTranslations.ru.roadmap,
@@ -83,6 +87,7 @@ const base = {
     ['Графы', 'Представление графа, DFS, BFS и задачи поверх обходов.'],
   ],
   pages: {
+    'algorithm-design': algorithmDesignTranslations.ru.page,
     recursion: recursionTranslations.ru.page,
     overview: {
       title: 'Понимать алгоритм, а не заучивать код',

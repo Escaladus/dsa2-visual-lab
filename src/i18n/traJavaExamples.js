@@ -14,6 +14,7 @@ export const traJavaExampleTranslations = {
     order:
       'Outputs use the supplied JAR’s neighbour order. Another order may change DFS order or the chosen path, but not BFS shortest distances. R is the reachable vertex count; A_R is the examined neighbour-entry count. Map costs assume expected O(1) identity lookup.',
     groups: {
+      design: 'Design a traversal for the problem',
       basics: 'Create and read a graph',
       dfs: 'Depth-first search (DFS)',
       bfs: 'Breadth-first search (BFS)',
@@ -26,6 +27,18 @@ export const traJavaExampleTranslations = {
       flow: 'Flow: from one edge to the full algorithm',
     },
     examples: {
+      designShortestPath: [
+        'Java: find a shortest path with BFS',
+        'Find paths from 0 to 2, 4 and 0 in the lesson graph.',
+        'Expected O(R + A) traversal time and O(R) working space. Rebuilding k path vertices adds O(k) time and result space.',
+        'The map records discovery and the parent. After the queue drains, follow the parent links from the target and reverse the list.',
+      ],
+      designReachableCount: [
+        'Java: count reachable vertices with DFS',
+        'From 0, count each reachable vertex once, including the start.',
+        'Θ(R + A) time and O(h) stack space after colour initialisation. h is the peak number of active calls.',
+        'Mark the current vertex before descending. Each call contributes 1 and adds the results from its still-white neighbours.',
+      ],
       createGraph: [
         'Create an undirected graph',
         'Create two vertices and connect them with one edge.',
@@ -444,6 +457,7 @@ export const traJavaExampleTranslations = {
     order:
       'Вывод использует порядок соседей приложенного JAR. Другой порядок может изменить порядок DFS или выбранный путь, но не кратчайшие расстояния BFS. R — число достижимых вершин, A_R — число просмотренных записей соседей. Оценки Map предполагают ожидаемый O(1) поиска по идентичности.',
     groups: {
+      design: 'Проектирование обхода под задачу',
       basics: 'Создание и чтение графа',
       dfs: 'Обход в глубину (DFS)',
       bfs: 'Обход в ширину (BFS)',
@@ -456,6 +470,18 @@ export const traJavaExampleTranslations = {
       flow: 'Поток: от одного ребра до полного алгоритма',
     },
     examples: {
+      designShortestPath: [
+        'Java: найти кратчайший путь через BFS',
+        'Найти пути из 0 в 2, 4 и 0 на графе урока.',
+        'Обход: ожидаемое O(R + A) времени и O(R) рабочей памяти. Восстановление k вершин пути добавляет O(k) времени и памяти результата.',
+        'Карта хранит отметку обнаружения и родителя. После опустошения очереди пройди от цели по родителям и разверни список.',
+      ],
+      designReachableCount: [
+        'Java: посчитать достижимые вершины через DFS',
+        'Из 0 посчитать каждую достижимую вершину один раз, включая старт.',
+        'После подготовки цветов: Θ(R + A) времени и O(h) памяти стека. h — максимум активных вызовов.',
+        'Отметь текущую вершину до спуска. Каждый вызов считает свою вершину и прибавляет результаты вызовов для ещё белых соседей.',
+      ],
       createGraph: [
         'Создать неориентированный граф',
         'Создайте две вершины и соедините одним ребром.',
@@ -874,6 +900,7 @@ export const traJavaExampleTranslations = {
     order:
       'Tulostus käyttää mukana tulevan JARin naapurijärjestystä. Toinen järjestys voi muuttaa DFS-järjestystä tai valittua polkua, mutta ei BFS:n lyhimpiä etäisyyksiä. R on saavutettavien solmujen määrä; A_R tutkittujen naapurimerkintöjen määrä. Map-arviot olettavat odotetun O(1)-identiteettihaun.',
     groups: {
+      design: 'Suunnittele haku tehtävän mukaan',
       basics: 'Verkon luominen ja lukeminen',
       dfs: 'Syvyyssuuntainen läpikäynti (DFS)',
       bfs: 'Leveyssuuntainen läpikäynti (BFS)',
@@ -886,6 +913,18 @@ export const traJavaExampleTranslations = {
       flow: 'Virtaus: yhdestä kaaresta koko algoritmiin',
     },
     examples: {
+      designShortestPath: [
+        'Java: etsi lyhin polku leveyshaulla',
+        'Etsi oppitunnin verkossa polut solmusta 0 solmuihin 2, 4 ja 0.',
+        'Haku vie odotetusti O(R + A) aikaa ja O(R) työtilaa. k solmun polun muodostus lisää O(k) aikaa ja tulostilaa.',
+        'Hajautustaulu tallentaa löydetyt solmut ja niiden edeltäjät. Kun jono tyhjenee, seuraa edeltäjiä kohteesta alkaen ja käännä lista.',
+      ],
+      designReachableCount: [
+        'Java: laske saavutettavat solmut syvyyshaulla',
+        'Laske solmusta 0 jokainen saavutettava solmu kerran, alkusolmu mukaan lukien.',
+        'Värien alustuksen jälkeen aika on Θ(R + A) ja pinotila O(h), missä h on aktiivisten kutsujen enimmäismäärä.',
+        'Merkitse nykyinen solmu ennen rekursiota. Jokainen kutsu laskee oman solmunsa ja lisää vielä valkoisiin naapureihin tehtyjen kutsujen tulokset.',
+      ],
       createGraph: [
         'Luo suuntaamaton verkko',
         'Luo kaksi solmua ja yhdistä ne yhdellä kaarella.',

@@ -4,10 +4,11 @@ Stages 1–6 of the API migration are complete. The teaching-example rewrite was
 
 ## Current teaching catalogue
 
-`src/data/traJavaExamples.js` lists 52 independent Java 11 lessons in `src/tra-examples/lessons/<group>`. `src/i18n/traJavaExamples.js` supplies their titles, goals, explanations and implementation-specific bounds in English, Russian and Finnish. `TraJavaExamples` groups them by topic, extracts the marked teaching region directly from the downloadable source, and collapses the complete file/command separately. Advanced lessons are under a separate disclosure. No new runtime library is used.
+`src/data/traJavaExamples.js` lists 54 independent Java 11 lessons in `src/tra-examples/lessons/<group>`. `src/i18n/traJavaExamples.js` supplies their titles, goals, explanations and implementation-specific bounds in English, Russian and Finnish. `TraJavaExamples` groups them by topic, extracts the marked teaching region directly from the downloadable source, and collapses the complete file/command separately. Advanced lessons are under a separate disclosure. No new runtime library is used.
 
 | Topic | Short independent examples |
 | --- | --- |
+| Algorithm design | TraDesignShortestPath, TraDesignReachableCount |
 | Graph basics | TraCreateGraph, TraCreateDirectedGraph, TraListVertices, TraListNeighbors, TraReadEdgeWeight |
 | Map | TraVertexMap: two same-label Vertex keys remain distinct |
 | DFS / graph recursion | TraSimpleDfs, TraDfsCycle, TraDfsPrePost; separate TraColourDfs, then TraDfsTimes and TraDfsEdgeTypes |
@@ -132,4 +133,4 @@ The local Java 11 checker has an independent iterative reference, ten groups inc
 
 Three one-method kits collect actual BTreeNode references in exact PRE/IN/POST order. Each follows the existing size/height tasks in a collapsed block with its own starter and five-file ZIP, an English README and the original pinned JAR. Site instructions, hints, walkthroughs and checker feedback support RU/FI/EN. The four-node drawing demonstrates all three different sequences and the null/leaf rules; narration identifies append timing and continuation after child calls. IN is distinguished from sorting an arbitrary tree.
 
-Independent iterative phase walks, identity/membership/uniqueness/coverage/order checks, repeated calls and full input snapshots validate empty/leaf/chains, balanced/asymmetric branches, equal/null payloads, outside parents and 40 reproducible inputs. Tests exercise correct recursive and iterative implementations plus wrong orders, mirrored children, missing/repeated/foreign/null nodes, input changes, stale lists and fresh correction. The shared task UI and archive infrastructure are reused; no animation model changes. This completes the baseline stage-7 practice sequence. Stage 8 remains the overall migration audit; the newly planned algorithm-design, deeper recursion and expanded tree-family lessons remain separate future work.
+Independent iterative phase walks, identity/membership/uniqueness/coverage/order checks, repeated calls and full input snapshots validate empty/leaf/chains, balanced/asymmetric branches, equal/null payloads, outside parents and 40 reproducible inputs. Tests exercise correct recursive and iterative implementations plus wrong orders, mirrored children, missing/repeated/foreign/null nodes, input changes, stale lists and fresh correction. The shared task UI and archive infrastructure are reused; no animation model changes. This completes the baseline stage-7 practice sequence. Stage 8 remains the overall migration audit; the algorithm-design lesson is available under Fundamentals. Deeper recursion and expanded tree families remain planned.

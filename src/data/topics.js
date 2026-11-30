@@ -3,6 +3,7 @@ import { additionalTopics } from './handout.js'
 // Stable IDs keep navigation and the current lesson independent of language.
 export const topics = [
   { id: 'overview', group: 0 },
+  { id: 'algorithm-design', group: 0 },
   { id: 'complexity', group: 0 },
   { id: 'recursion', group: 0 },
   { id: 'sorted-lists', group: 1 },
@@ -19,6 +20,7 @@ export const topics = [
 ]
 
 export const roadmapIds = [
+  'algorithm-design',
   'complexity',
   'sorted-lists',
   'recursion',

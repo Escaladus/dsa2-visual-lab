@@ -8,6 +8,8 @@ export default function TraversalGraph({
   labels,
   classification = false,
   path = [],
+  showColors = true,
+  target = null,
 }) {
   const marker = useId()
   const controlMarker = useId()
@@ -122,29 +124,41 @@ export default function TraversalGraph({
         {positions.map((point, v) => (
           <g
             key={v}
-            className={`traversal-vertex ${step.colors[v]} ${step.vertex === v ? 'current' : ''} ${path.includes(v) ? 'path' : ''}`}
+            className={`traversal-vertex ${showColors ? step.colors[v] : step.visited[v] ? 'discovered' : ''} ${step.vertex === v ? 'current' : ''} ${path.includes(v) ? 'path' : ''}`}
             transform={`translate(${point.x},${point.y})`}
             data-vertex={v}
             data-color={step.colors[v]}
           >
-            <title>{formatMessage(labels.vertex, { v, color: step.colors[v] })}</title>
+            <title>
+              {showColors ? formatMessage(labels.vertex, { v, color: step.colors[v] }) : v}
+            </title>
+            {target === v && <circle className="traversal-target-ring" r="29" />}
             <circle r="23" />
             <text textAnchor="middle" dy=".35em">
               {v}
             </text>
-            <text className="traversal-color-name" textAnchor="middle" y="39">
-              {step.colors[v]}
-            </text>
+            {showColors && (
+              <text className="traversal-color-name" textAnchor="middle" y="39">
+                {step.colors[v]}
+              </text>
+            )}
           </g>
         ))}
       </svg>
       <div className="traversal-legend">
-        {['WHITE', 'GREY', 'BLACK'].map(color => (
-          <span key={color} title={labels.colorHelp[color]}>
-            <i className={`traversal-dot ${color}`} />
-            {color}
+        {showColors &&
+          ['WHITE', 'GREY', 'BLACK'].map(color => (
+            <span key={color} title={labels.colorHelp[color]}>
+              <i className={`traversal-dot ${color}`} />
+              {color}
+            </span>
+          ))}
+        {target !== null && (
+          <span>
+            <i className="traversal-dot target" />
+            {labels.target} {target}
           </span>
-        ))}
+        )}
         <span>
           <i className="traversal-dot current" />
           {labels.current}

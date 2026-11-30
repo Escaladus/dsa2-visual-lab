@@ -24,7 +24,7 @@ java SetOperationsExample.java
 
 Java sources are in `src/examples`, their catalogue is in `src/data/javaExamples.js`, and handout references are in `src/data/handout.js`. Additional lesson translations are in `src/i18n/handout.fi.js`, `src/i18n/handout.ru.js`, and `src/i18n/handout.en.js`. The handout PDF is not bundled with the site.
 
-**52 short TRA lessons** are in [`src/tra-examples/lessons`](src/tra-examples/README.md). Each file teaches one operation or one algorithm step: graph creation, vertices, neighbours, weights, DFS, PRE/POST, colours, BFS, distances, paths, components/cycles, tree operations, queue operations, weighted paths, separate Prim/Kruskal, tin/low, bridges, articulation points, matching and flow. The site shows the actual source-derived teaching region, a small input, expected output and an explanation; the full runnable source is collapsed separately. Advanced steps follow the basic examples.
+**54 short TRA lessons** are in [`src/tra-examples/lessons`](src/tra-examples/README.md). Each file teaches one operation or one algorithm step: graph creation, vertices, neighbours, weights, DFS, PRE/POST, colours, BFS, distances, paths, components/cycles, tree operations, queue operations, weighted paths, separate Prim/Kruskal, tin/low, bridges, articulation points, matching and flow. The site shows the actual source-derived teaching region, a small input, expected output and an explanation; the full runnable source is collapsed separately. Advanced steps follow the basic examples.
 
 The downloadable `tra-graphs.zip` groups lessons by topic and includes the unchanged `traj.jar`, expected output, topic command indexes and English and Finnish README files. From the extracted `tra-graphs` folder, run with JDK 11+:
 
@@ -39,6 +39,7 @@ The [migration map](docs/TRA_MIGRATION.md) and [TRA contracts](docs/TRA_CONTRACT
 ## Features
 
 - A DSA2 topic roadmap.
+- A supplementary **Designing algorithms** lesson in Fundamentals. Trace shortest-path BFS by hand, with a queue, parent links and matching pseudocode. Work through a recursive DFS count and practise drafting a solution before writing Java. Both worked examples run with TRA on Java 11+.
 - An interactive Big O table with adjustable input size `n`.
 - A recurrence-tree lab in the Recursion topic compares `T(n−1)+1`, `2T(n/2)+1`, `2T(n−1)+1`, and `2T(n/2)+n`, with `T(1)=1`. Left-hand annotations explain depth and level count; the horizontal annotation shows calls per level and maximum width. Reveal levels manually or every 850 ms, compare local and level work, and derive the full sum and time bound. All nodes remain individually drawn, including the 255-call example, with stable positions, internal scrolling, dragging, and manual 25–150% zoom. Java fragments count abstract work units; they do not measure machine instructions. Inputs are 1, 2, 4, and 8. The three languages preserve the selected example, input, level, scale, and view; mobile places the work table below the diagram.
 - A five-question time complexity quiz with Java examples, multiple-choice answers, explanations, a final score, and retries in all three languages.

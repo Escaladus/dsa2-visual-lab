@@ -425,9 +425,44 @@ public class TraLessonChecks {
         check(TraDirectedCycle.hasCycle(single), "Directed self-loop");
     }
 
+    static void algorithmDesign() {
+        DiGraph graph = new DiGraph();
+        Vertex start = graph.addVertex("X");
+        Vertex left = graph.addVertex("X");
+        Vertex right = graph.addVertex("X");
+        Vertex target = graph.addVertex("X");
+        Vertex isolated = graph.addVertex("X");
+        List<Vertex> vertices = List.of(start, left, right, target, isolated);
+        Edge first = start.addEdge(left, 10.0f);
+        start.addEdge(right);
+        left.addEdge(target);
+        right.addEdge(target);
+        target.addEdge(start);
+        int[] colours = {Graph.BLACK, Graph.WHITE, Graph.GREY, Graph.BLACK, Graph.GREY};
+        for (int i = 0; i < vertices.size(); i++) vertices.get(i).setColor(colours[i]);
+
+        List<Vertex> path = TraDesignShortestPath.shortestPath(start, target);
+        check(path.size() == 3 && path.get(0) == start && path.get(2) == target, "Real shortest path endpoints");
+        check(path.get(1) == left || path.get(1) == right, "Either shortest intermediate Vertex is valid");
+        check(TraDesignShortestPath.shortestPath(start, isolated).isEmpty(), "Isolated target");
+        check(TraDesignShortestPath.shortestPath(start, start).equals(List.of(start)), "Equal endpoints");
+        check(TraDesignShortestPath.shortestPath(left, right).size() == 4, "Edges follow direction around the cycle");
+        for (int i = 0; i < vertices.size(); i++) {
+            check(vertices.get(i).getColor() == colours[i], "BFS preserves arbitrary colours");
+            vertices.get(i).setColor(Graph.WHITE);
+        }
+        check(TraDesignReachableCount.reachableCount(start) == 4, "DFS counts each same-label vertex once despite the cycle");
+        check(vertices.subList(0, 4).stream().allMatch(v -> v.getColor() == Graph.GREY), "Reachable vertices are marked");
+        check(isolated.getColor() == Graph.WHITE, "DFS leaves unreachable vertices white");
+        check(TraDesignReachableCount.reachableCount(isolated) == 1, "Isolated start counts itself");
+        check(start.getEdge(left) == first && first.getWeight() == 10.0f && graph.vertexCount() == 5,
+            "Both examples preserve graph data");
+    }
+
     public static void main(String[] args) {
         Random random = new Random(11232026);
         directedBoundaries();
+        algorithmDesign();
         paths(random);
         undirected(random);
         matching(random);

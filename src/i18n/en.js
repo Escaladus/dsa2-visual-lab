@@ -4,8 +4,10 @@ import { sortingTranslations } from './sorting.js'
 import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
+import { algorithmDesignTranslations } from './algorithmDesign.js'
 
 const base = {
+  algorithmDesign: algorithmDesignTranslations.en,
   recursion: recursionTranslations.en,
   examples: recursionTranslations.en.examples,
   heap: heapTranslations.en,
@@ -60,6 +62,7 @@ const base = {
   groups: ['Fundamentals', 'Linear structures', 'Trees', 'Algorithms', 'Graphs', 'Java'],
   topics: [
     ['DSA2 roadmap', 'What to learn and why'],
+    algorithmDesignTranslations.en.topic,
     ['Time complexity', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.en.topic,
     ['Sorted lists', 'Two pointers, union without sort/set/map'],
@@ -74,6 +77,7 @@ const base = {
     ['Java tools for DSA2', 'Iterator, Comparable, Comparator, generics'],
   ],
   roadmap: [
+    algorithmDesignTranslations.en.roadmap,
     ['Complexity', 'Learn to see the cost of loops and operations.'],
     ['Linear structures', 'Two pointers, lists, sets and maps.'],
     recursionTranslations.en.roadmap,
@@ -82,6 +86,7 @@ const base = {
     ['Graphs', 'Graph representation, DFS, BFS and their applications.'],
   ],
   pages: {
+    'algorithm-design': algorithmDesignTranslations.en.page,
     recursion: recursionTranslations.en.page,
     overview: {
       title: 'Understand algorithms instead of memorising code',

@@ -59,6 +59,15 @@ java -Dfile.encoding=UTF-8 -cp traj.jar lessons/basics/TraReadEdgeWeight.java
 java -Dfile.encoding=UTF-8 -cp traj.jar lessons/basics/TraVertexMap.java
 ```
 
+### design
+
+Work from a method contract and counterexample to pseudocode, a hand trace and Java. The first example finds paths from 0 to 2, 4 and 0. The second counts four reachable vertices in the same graph with an added cycle.
+
+```bash
+java -Dfile.encoding=UTF-8 -cp traj.jar lessons/design/TraDesignShortestPath.java
+java -Dfile.encoding=UTF-8 -cp traj.jar lessons/design/TraDesignReachableCount.java
+```
+
 ### dfs
 
 **Recursive DFS: visit a vertex**
