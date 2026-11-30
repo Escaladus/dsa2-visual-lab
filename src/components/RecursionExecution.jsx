@@ -63,6 +63,8 @@ export default function RecursionExecution({
   panel,
   onPanelChange,
   hideNext,
+  inspectedId,
+  onInspect,
 }) {
   const step = frames[index]
   const context = getRecursionStepContext(frames, index)
@@ -175,7 +177,14 @@ export default function RecursionExecution({
               <p>{labels.treeNote}</p>
             </details>
           </div>
-          <CallTree step={step} layout={layout} kind={kind} labels={labels} />
+          <CallTree
+            step={step}
+            layout={layout}
+            kind={kind}
+            labels={labels}
+            inspectedId={inspectedId}
+            onInspect={onInspect}
+          />
         </section>
       </div>
       <StepSummary step={step} context={context} kind={kind} labels={labels} hideNext={hideNext} />

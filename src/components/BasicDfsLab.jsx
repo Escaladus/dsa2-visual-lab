@@ -15,6 +15,8 @@ import RecursionComplexity from './RecursionComplexity.jsx'
 import RecursionTabs from './RecursionTabs.jsx'
 import BasicDfsGraph from './BasicDfsGraph.jsx'
 import BasicDfsSummary from './BasicDfsSummary.jsx'
+import CallInspector from './CallInspector.jsx'
+import { useCallInspection } from '../hooks/useCallInspection.js'
 import {
   dfsCallName as callName,
   formatDfsContinuation as resumeText,
@@ -40,6 +42,7 @@ export default function BasicDfsLab({ onExampleSelect, active = true }) {
   const [panel, setPanel] = useState('tree')
   const [view, setView] = useState('graph')
   const [wideCode, setWideCode] = useState(false)
+  const inspection = useCallInspection()
   const stage = useRef(null)
   const lesson = useRef(null)
   const stackScroll = useRef(null)
@@ -86,6 +89,7 @@ export default function BasicDfsLab({ onExampleSelect, active = true }) {
     setAll(nextAll)
     setPanel('tree')
     setView('graph')
+    inspection.setPinnedId(null)
   }
   function seek(value) {
     setPlaying(false)
@@ -99,6 +103,13 @@ export default function BasicDfsLab({ onExampleSelect, active = true }) {
       stage.current?.focus({ preventScroll: true })
       stage.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
+  }
+  function exploreCycle() {
+    const trace = createRecursiveDfsTrace(dfsExamples.cycle.graph)
+    choose('cycle', 0, false)
+    setIndex(trace.findIndex(step => step.message.key === 'enter'))
+    setView('calls')
+    inspection.pinFromTree(0)
   }
 
   return (
@@ -342,6 +353,11 @@ export default function BasicDfsLab({ onExampleSelect, active = true }) {
                 labels={common}
                 nodeLabel={node => `dfs(${node.v})`}
                 returnLabel={labels.control}
+                inspectedId={inspection.pinnedId}
+                onInspect={id => {
+                  setPlaying(false)
+                  inspection.pinFromTree(id)
+                }}
               />
             )}
           </section>
@@ -377,6 +393,17 @@ export default function BasicDfsLab({ onExampleSelect, active = true }) {
           ui={text.ui}
         />
       </div>
+      <CallInspector
+        kind="dfs"
+        frames={frames}
+        index={index}
+        selection={inspection}
+        onSeek={seek}
+        messages={labels.messages}
+        graph={example.graph}
+        onExploreCycle={exploreCycle}
+        recurrenceOnPage={Boolean(onExampleSelect)}
+      />
       <RecursionComplexity
         frames={frames}
         index={index}

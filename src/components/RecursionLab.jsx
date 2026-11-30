@@ -14,6 +14,8 @@ import { useLanguage } from '../i18n/LanguageContext.jsx'
 import RecursionExecution from './RecursionExecution.jsx'
 import RecursionComparison from './RecursionComparison.jsx'
 import RecursionPrediction from './RecursionPrediction.jsx'
+import CallInspector from './CallInspector.jsx'
+import { useCallInspection } from '../hooks/useCallInspection.js'
 
 const RecursiveDfsLab = lazy(() => import('./RecursiveDfsLab.jsx'))
 
@@ -32,6 +34,7 @@ export default function RecursionLab() {
   const [practice, setPractice] = useState(false)
   const [answers, setAnswers] = useState({})
   const [panel, setPanel] = useState('tree')
+  const inspection = useCallInspection()
   const stage = useRef(null)
   const frames = useMemo(() => createRecursionTrace(kind, n), [kind, n])
   const memoFrames = useMemo(
@@ -63,6 +66,7 @@ export default function RecursionLab() {
     setPlaying(false)
     setIndex(0)
     setAnswers({})
+    inspection.setPinnedId(null)
     setComparing(compare)
     setPanel('tree')
     setKind(nextKind)
@@ -197,6 +201,11 @@ export default function RecursionLab() {
             panel={panel}
             onPanelChange={setPanel}
             hideNext={Boolean(question)}
+            inspectedId={inspection.pinnedId}
+            onInspect={id => {
+              setPlaying(false)
+              inspection.pinFromTree(id)
+            }}
           />
         )}
         {practice && !comparing && (
@@ -236,6 +245,16 @@ export default function RecursionLab() {
           ui={text.ui}
         />
       </div>
+      {!comparing && (
+        <CallInspector
+          kind={kind}
+          frames={frames}
+          index={index}
+          selection={inspection}
+          onSeek={seek}
+          messages={labels.messages}
+        />
+      )}
       <RecursionComplexity
         kind={kind}
         n={n}

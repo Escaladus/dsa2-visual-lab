@@ -1,5 +1,8 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { activeRecursionReturn } from '../utils/recursionAlgorithms.js'
+import { callInspectionTranslations } from '../i18n/callInspection.js'
+import { useLanguage } from '../i18n/LanguageContext.jsx'
+import { formatMessage } from '../i18n/index.js'
 
 const color = n => ({
   '--call-fill': `hsl(${(n * 53 + 185) % 360} 34% 21%)`,
@@ -8,7 +11,18 @@ const color = n => ({
 const callName = (kind, node) => `${kind}(${node.n}) #${node.id + 1}`
 const clampZoom = value => Math.max(0.15, Math.min(2, value))
 
-export default function RecursionTree({ step, layout, kind, labels, nodeLabel, returnLabel }) {
+export default function RecursionTree({
+  step,
+  layout,
+  kind,
+  labels,
+  nodeLabel,
+  returnLabel,
+  onInspect,
+  inspectedId,
+}) {
+  const { language } = useLanguage()
+  const inspection = callInspectionTranslations[language]
   const scroll = useRef(null)
   const drag = useRef(null)
   const zoomCenter = useRef(null)
@@ -131,7 +145,11 @@ export default function RecursionTree({ step, layout, kind, labels, nodeLabel, r
         tabIndex={0}
         aria-label={extra.panTree}
         onPointerDown={event => {
-          if (event.pointerType !== 'mouse' || event.button !== 0) {
+          if (
+            event.pointerType !== 'mouse' ||
+            event.button !== 0 ||
+            event.target.closest('[data-call-selectable]')
+          ) {
             return
           }
           drag.current = {
@@ -171,7 +189,7 @@ export default function RecursionTree({ step, layout, kind, labels, nodeLabel, r
             height={layout.height * scale}
             style={{ left: offset.x, top: offset.y }}
             viewBox={`0 0 ${layout.width} ${layout.height}`}
-            role="img"
+            role={onInspect ? 'group' : 'img'}
             aria-label={labels.tree}
           >
             <defs>
@@ -229,6 +247,26 @@ export default function RecursionTree({ step, layout, kind, labels, nodeLabel, r
                   key={node.id}
                   data-call-id={node.id}
                   data-n={node.n}
+                  data-call-selectable={onInspect ? '' : undefined}
+                  role={onInspect ? 'button' : undefined}
+                  tabIndex={onInspect ? 0 : undefined}
+                  aria-label={
+                    onInspect
+                      ? formatMessage(inspection.pick, { call: callName(kind, node) })
+                      : undefined
+                  }
+                  aria-pressed={onInspect ? inspectedId === node.id : undefined}
+                  onClick={onInspect ? () => onInspect(node.id) : undefined}
+                  onKeyDown={
+                    onInspect
+                      ? event => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            onInspect(node.id)
+                          }
+                        }
+                      : undefined
+                  }
                   className={`recursion-node ${node.status} ${step.current === node.id ? 'current' : ''} ${transfer?.to === node.id ? 'receiving' : ''} ${node.cached ? 'cached' : ''}`}
                   style={color(node.n)}
                   transform={`translate(${point.x},${point.y})`}

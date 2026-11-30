@@ -61,6 +61,7 @@ export default function RecurrenceTreeLab() {
   return (
     <section
       className="lab-shell recurrence-tree-lab"
+      id="recurrence-tree-lab"
       aria-labelledby={`${id}-title`}
       data-example={preset}
       data-n={n}

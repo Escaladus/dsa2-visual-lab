@@ -61,6 +61,7 @@ export function createRecursiveDfsTrace(graph, start = 0, all = false) {
       n: v,
       v,
       locals: { v },
+      cursor: null,
       result: null,
       status: 'active',
       continuation: null,
@@ -82,6 +83,7 @@ export function createRecursiveDfsTrace(graph, start = 0, all = false) {
     snapshot('mark', { v }, id, dfsLine('dfs', 'visited.put(v, true)'))
     pre.push(v)
     snapshot('pre', { v }, id, dfsLine('dfs', 'pre.add(v)'))
+    node.cursor = 0
     snapshot('iterator', { v }, id, dfsLine('dfs', 'Iterator<Vertex> neighbors ='))
     // Show the final failed loop test before completing the call.
     for (let i = 0; i <= graph[v].length; i++) {
@@ -93,6 +95,7 @@ export function createRecursiveDfsTrace(graph, start = 0, all = false) {
       }
       const next = graph[v][i]
       node.locals.next = next
+      node.cursor++
       const edge = { from: v, to: next }
       neighborChecks++
       snapshot('neighbor', { v, i, next }, id, dfsLine('dfs', 'Vertex next ='), 'dfs', edge)
