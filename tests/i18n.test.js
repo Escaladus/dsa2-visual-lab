@@ -17,6 +17,7 @@ import { handoutSections } from '../src/data/handout.js'
 import { recursionTheory } from '../src/i18n/recursionTheory.js'
 import { recursionTracing } from '../src/i18n/recursionTracing.js'
 import { callInspectionTranslations } from '../src/i18n/callInspection.js'
+import { complexityGrowthTranslations } from '../src/i18n/complexityGrowth.js'
 import { recursiveDfsTranslations } from '../src/i18n/recursiveDfs.js'
 import { recursionComplexityTranslations } from '../src/i18n/recursionComplexity.js'
 import { recursionReviewTranslations } from '../src/i18n/recursionReview.js'
@@ -48,6 +49,11 @@ for (const { code } of languages) {
     compareShape(recursionTheory.ru, recursionTheory[code], 'recursionTheory')
     compareShape(recursionTracing.ru, recursionTracing[code], 'recursionTracing')
     compareShape(callInspectionTranslations.ru, callInspectionTranslations[code], 'callInspection')
+    compareShape(
+      complexityGrowthTranslations.ru,
+      complexityGrowthTranslations[code],
+      'complexityGrowth',
+    )
     if (code !== 'ru')
       assert.doesNotMatch(JSON.stringify(callInspectionTranslations[code]), /[а-яё]/i)
     compareShape(recursiveDfsTranslations.ru, recursiveDfsTranslations[code], 'recursiveDfs')

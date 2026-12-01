@@ -40,7 +40,7 @@ The [migration map](docs/TRA_MIGRATION.md) and [TRA contracts](docs/TRA_CONTRACT
 
 - A DSA2 topic roadmap.
 - A supplementary **Designing algorithms** lesson in Fundamentals. Trace shortest-path BFS by hand, with a queue, parent links and matching pseudocode. Work through a recursive DFS count and practise drafting a solution before writing Java. Both worked examples run with TRA on Java 11+.
-- An interactive Big O table with adjustable input size `n`.
+- An interactive Big O chart on linear axes with a shared input size `n` and optional exponential and factorial curves. Fast curves can extend beyond the chart so slower growth remains easy to see. The table shows all values at the selected `n`.
 - A recurrence-tree lab in the Recursion topic compares `T(n−1)+1`, `2T(n/2)+1`, `2T(n−1)+1`, and `2T(n/2)+n`, with `T(1)=1`. Left-hand annotations explain depth and level count; the horizontal annotation shows calls per level and maximum width. Reveal levels manually or every 850 ms, compare local and level work, and derive the full sum and time bound. All nodes remain individually drawn, including the 255-call example, with stable positions, internal scrolling, dragging, and manual 25–150% zoom. Java fragments count abstract work units; they do not measure machine instructions. Inputs are 1, 2, 4, and 8. The three languages preserve the selected example, input, level, scale, and view; mobile places the work table below the diagram.
 - A five-question time complexity quiz with Java examples, multiple-choice answers, explanations, a final score, and retries in all three languages.
 - Two-pointer union of sorted lists.
