@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import TopicNav from './components/TopicNav.jsx'
 import ConceptCard from './components/ConceptCard.jsx'
 import LanguageSwitcher from './components/LanguageSwitcher.jsx'
+import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 import GraphLab from './components/GraphLab.jsx'
 import TreeTraversalLab from './components/TreeTraversalLab.jsx'
 import SortingLab from './components/SortingLab.jsx'
@@ -25,6 +26,8 @@ const TreeCodingExercise = lazy(() => import('./components/TreeCodingExercise.js
 const GraphBasicsLesson = lazy(() => import('./components/GraphBasicsLesson.jsx'))
 const GraphApplicationsLab = lazy(() => import('./components/GraphApplicationsLab.jsx'))
 const AlgorithmDesignLesson = lazy(() => import('./components/AlgorithmDesignLesson.jsx'))
+const ListIteratorLesson = lazy(() => import('./components/ListIteratorLesson.jsx'))
+const PlaylistPauseExercise = lazy(() => import('./components/PlaylistPauseExercise.jsx'))
 
 // Inline code stays text, including Java generics such as List<T>.
 function InlineText({ children }) {
@@ -75,13 +78,13 @@ function Lesson({ topic, onOpen, exercise }) {
   return (
     <>
       <header className="page-title">
-        <span>{id === 'overview' ? 'DSA2' : text.groups[topic.group]}</span>
+        <span>{id === 'overview' ? 'DSA' : text.groups[topic.group]}</span>
         <h1>{page.title}</h1>
         <p>{page.intro}</p>
       </header>
       <div className="handout-reference">
         {reference.supplementary ? (
-          <strong>{text.algorithmDesign.supplementary}</strong>
+          <strong>{text.ui.supplementary}</strong>
         ) : (
           <>
             <strong>{text.ui.handout}</strong>
@@ -118,6 +121,12 @@ function Lesson({ topic, onOpen, exercise }) {
         </Suspense>
       )}
       {id === 'complexity' && <ComplexityLab />}
+      {id === 'list-iterator' && (
+        <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
+          <ListIteratorLesson />
+          <PlaylistPauseExercise />
+        </Suspense>
+      )}
       {id === 'trees' && (
         <>
           <TreeTraversalLab />
@@ -208,6 +217,11 @@ function Lesson({ topic, onOpen, exercise }) {
           <button onClick={() => onOpen('graph-bfs')}>{text.ui.goBfs}</button>
         </div>
       )}
+      {['sorted-lists', 'adts', 'java-tools'].includes(id) && (
+        <div className="callout-actions">
+          <button onClick={() => onOpen('list-iterator')}>{text.listIterator.link}</button>
+        </div>
+      )}
       {!['overview', 'algorithm-design'].includes(id) && (
         <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
           {hasPrimaryTraExamples(id) && <TraJavaExamples topicId={id} />}
@@ -275,7 +289,8 @@ export default function App() {
           >
             ☰ {text.ui.topics}
           </button>
-          <strong className="mobile-brand">DSA2 Visual Lab</strong>
+          <strong className="mobile-brand">DSA Visual Lab</strong>
+          <ThemeSwitcher />
           <LanguageSwitcher />
         </div>
         <div className="content-inner">

@@ -6,9 +6,11 @@ export default function TopicNav({ active, onSelect }) {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-mark">D2</div>
+        <div className="brand-mark" aria-hidden="true">
+          DSA
+        </div>
         <div>
-          <strong>DSA2 Visual Lab</strong>
+          <strong>DSA Visual Lab</strong>
           <span>{text.ui.examples}</span>
         </div>
       </div>

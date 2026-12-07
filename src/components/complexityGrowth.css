@@ -11,7 +11,7 @@
 .complexity-growth-intro,
 .complexity-growth-takeaway {
   max-width: 70ch;
-  color: #c9d5ea;
+  color: light-dark(#465d55, #c9d5ea);
   line-height: 1.65;
 }
 
@@ -50,9 +50,9 @@
 .complexity-growth-plot {
   min-width: 0;
   padding: 8px;
-  border: 1px solid #354763;
+  border: 1px solid light-dark(#cedbd5, #354763);
   border-radius: 14px;
-  background: #0a1424;
+  background: var(--chart-background);
 }
 
 .complexity-growth-chart {
@@ -67,7 +67,7 @@
   flex-wrap: wrap;
   gap: 6px;
   padding: 7px 4px 3px;
-  border-top: 1px solid #283951;
+  border-top: 1px solid light-dark(#cedbd5, #283951);
 }
 
 .complexity-growth-lines button {
@@ -76,9 +76,9 @@
   gap: 7px;
   min-height: 38px;
   padding: 6px 9px;
-  border: 1px solid #3a4b67;
+  border: 1px solid light-dark(#cedbd5, #3a4b67);
   border-radius: 7px;
-  background: #162238;
+  background: light-dark(#eef3f6, #162238);
   color: var(--text);
 }
 
@@ -88,9 +88,9 @@
 }
 
 .complexity-growth-lines button[aria-pressed='false'] {
-  border-color: #2a384f;
+  border-color: light-dark(#cedbd5, #2a384f);
   background: transparent;
-  color: #9cabc0;
+  color: light-dark(#465d55, #9cabc0);
 }
 
 .complexity-growth-lines button[aria-pressed='false'] span {
@@ -127,9 +127,9 @@
 .complexity-growth-input input[type='number'] {
   width: 110px;
   padding: 7px 9px;
-  border: 1px solid #526586;
+  border: 1px solid light-dark(#cedbd5, #526586);
   border-radius: 7px;
-  background: #0b1120;
+  background: light-dark(#fcfdfc, #0b1120);
   color: var(--text);
 }
 

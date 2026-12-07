@@ -47,7 +47,7 @@
   min-height: 40px;
   max-width: 100%;
   padding: 6px 10px;
-  border: 1px solid #526586;
+  border: 1px solid light-dark(#cedbd5, #526586);
   border-radius: 7px;
   background: var(--panel-2);
   color: var(--text);

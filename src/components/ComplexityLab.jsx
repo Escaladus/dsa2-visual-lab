@@ -78,7 +78,10 @@ export default function ComplexityLab() {
             >
               <span
                 aria-hidden="true"
-                style={{ borderColor: color, borderTopStyle: dash.length ? 'dashed' : 'solid' }}
+                style={{
+                  borderColor: `var(${color})`,
+                  borderTopStyle: dash.length ? 'dashed' : 'solid',
+                }}
               />
               <code>{id}</code>
             </button>
@@ -127,7 +130,7 @@ export default function ComplexityLab() {
             {rows.map(([o, name, example]) => (
               <tr key={o}>
                 <td>
-                  <code style={{ color: growth[o].color }}>{o}</code>
+                  <code style={{ color: `var(${growth[o].color})` }}>{o}</code>
                 </td>
                 <td>{name}</td>
                 <td>{example}</td>

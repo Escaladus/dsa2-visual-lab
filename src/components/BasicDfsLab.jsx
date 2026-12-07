@@ -22,10 +22,7 @@ import {
   formatDfsContinuation as resumeText,
 } from '../utils/recursiveDfsPresentation.js'
 
-const color = v => ({
-  '--call-fill': `hsl(${(v * 53 + 185) % 360} 34% 21%)`,
-  '--call-stroke': `hsl(${(v * 53 + 185) % 360} 65% 70%)`,
-})
+const color = v => ({ '--call-hue': (v * 53 + 185) % 360 })
 const showOrder = values => (values.length ? values.join(' → ') : '—')
 
 export default function BasicDfsLab({ onExampleSelect, active = true }) {

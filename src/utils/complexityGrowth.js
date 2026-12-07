@@ -1,15 +1,15 @@
 export const commonGrowth = {
-  'O(1)': { color: '#81e8c1', dash: [], work: () => 1 },
-  'O(log n)': { color: '#79c9ff', dash: [7, 4], work: n => Math.log2(n) },
-  'O(n)': { color: '#d8b2ff', dash: [], work: n => n },
-  'O(n log n)': { color: '#fadb8d', dash: [9, 3, 2, 3], work: n => n * Math.log2(n) },
-  'O(n²)': { color: '#ff9ead', dash: [], work: n => n * n },
+  'O(1)': { color: '--growth-constant', dash: [], work: () => 1 },
+  'O(log n)': { color: '--growth-logarithmic', dash: [7, 4], work: n => Math.log2(n) },
+  'O(n)': { color: '--growth-linear', dash: [], work: n => n },
+  'O(n log n)': { color: '--growth-linearithmic', dash: [9, 3, 2, 3], work: n => n * Math.log2(n) },
+  'O(n²)': { color: '--growth-quadratic', dash: [], work: n => n * n },
 }
 
 export const rapidGrowth = {
-  'O(2ⁿ)': { color: '#ffa477', dash: [4, 4], work: n => 2 ** n },
+  'O(2ⁿ)': { color: '--growth-exponential', dash: [4, 4], work: n => 2 ** n },
   'O(n!)': {
-    color: '#f498e2',
+    color: '--growth-factorial',
     dash: [2, 4],
     integer: true,
     work(n) {

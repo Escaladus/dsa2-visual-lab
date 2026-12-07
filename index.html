@@ -4,8 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1020" />
-    <meta name="description" content="DSA2 Visual Lab — interactive learning of data structures and algorithms" />
-    <title>DSA2 Visual Lab</title>
+    <meta
+      name="description"
+      content="DSA Visual Lab — interactive learning of data structures and algorithms"
+    />
+    <title>DSA Visual Lab</title>
+    <script>
+      try {
+        if (localStorage.getItem('dsa-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f5f7f3'
+        }
+      } catch {
+        // The default theme also works when storage is disabled.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

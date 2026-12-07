@@ -84,7 +84,7 @@ function ExampleGraph({ id, label, example }) {
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8ca6ce" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--exercise-edge)" />
         </marker>
       </defs>
       {edges.map(([from, to]) => {
@@ -100,7 +100,7 @@ function ExampleGraph({ id, label, example }) {
             y1={y1 + dy * 25}
             x2={x2 - dx * 29}
             y2={y2 - dy * 29}
-            stroke="#8ca6ce"
+            stroke="var(--exercise-edge)"
             strokeWidth="2"
             markerEnd={directed ? `url(#${id})` : undefined}
           />
@@ -112,8 +112,14 @@ function ExampleGraph({ id, label, example }) {
             cx={x}
             cy={y}
             r="25"
-            fill={index === start ? '#284d79' : '#152238'}
-            stroke={index === start ? '#8ff0c4' : index === target ? '#ffd166' : '#8ca6ce'}
+            fill={index === start ? 'var(--exercise-start)' : 'var(--exercise-node)'}
+            stroke={
+              index === start
+                ? 'var(--accent-2)'
+                : index === target
+                  ? 'var(--warn)'
+                  : 'var(--exercise-edge)'
+            }
             strokeWidth="2"
           />
           <text
@@ -121,7 +127,7 @@ function ExampleGraph({ id, label, example }) {
             y={y + 1}
             textAnchor="middle"
             dominantBaseline="middle"
-            fill="#fff"
+            fill="var(--exercise-node-text)"
             fontSize="20"
             fontWeight="600"
           >

@@ -5,22 +5,30 @@ import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
 import { algorithmDesignTranslations } from './algorithmDesign.js'
+import { listIteratorTranslations } from './listIterator.js'
 
 const base = {
   algorithmDesign: algorithmDesignTranslations.en,
   recursion: recursionTranslations.en,
-  examples: recursionTranslations.en.examples,
+  listIterator: listIteratorTranslations.en,
+  examples: {
+    ...recursionTranslations.en.examples,
+    listIterator: listIteratorTranslations.en.example,
+  },
   heap: heapTranslations.en,
   complexityQuiz: complexityQuizTranslations.en,
   sorting: sortingTranslations.en,
   ui: {
     language: 'Language',
+    lightTheme: 'Light theme',
+    darkTheme: 'Dark theme',
+    supplementary: 'Supplementary learning material',
     topics: 'Topics',
     examples: 'React + Java examples',
     footer: 'Created by',
     courseCredit: 'Based on UEF Data Structures and Algorithms II course materials.',
     aiCredit: 'Developed with assistance from OpenAI Codex.',
-    description: 'DSA2 Visual Lab — interactive learning of data structures and algorithms',
+    description: 'DSA Visual Lab — interactive learning of data structures and algorithms',
     back: '← Back',
     next: 'Next step →',
     forward: 'Forward →',
@@ -61,11 +69,12 @@ const base = {
   },
   groups: ['Fundamentals', 'Linear structures', 'Trees', 'Algorithms', 'Graphs', 'Java'],
   topics: [
-    ['DSA2 roadmap', 'What to learn and why'],
+    ['DSA roadmap', 'What to learn and why'],
     algorithmDesignTranslations.en.topic,
     ['Time complexity', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.en.topic,
     ['Sorted lists', 'Two pointers, union without sort/set/map'],
+    listIteratorTranslations.en.topic,
     ['Set, Map and hashing', 'equals/hashCode, uniqueness, lookup'],
     ['Trees and traversals', 'Preorder, inorder, postorder'],
     ['Heap and PriorityQueue', 'Minimum/maximum, insertion, removal'],
@@ -74,7 +83,7 @@ const base = {
     ['DFS + pre/post', 'Depth, recursion, stack, entry/exit events'],
     ['BFS', 'Breadth, queue, shortest unweighted paths'],
     ['Graph problems', 'Components, cycles, topological order'],
-    ['Java tools for DSA2', 'Iterator, Comparable, Comparator, generics'],
+    ['Java tools for DSA', 'Iterator, Comparable, Comparator, generics'],
   ],
   roadmap: [
     algorithmDesignTranslations.en.roadmap,
@@ -88,6 +97,7 @@ const base = {
   pages: {
     'algorithm-design': algorithmDesignTranslations.en.page,
     recursion: recursionTranslations.en.page,
+    'list-iterator': listIteratorTranslations.en.page,
     overview: {
       title: 'Understand algorithms instead of memorising code',
       intro:
@@ -262,7 +272,7 @@ const base = {
       ],
     },
     'java-tools': {
-      title: 'Java tools you often meet in DSA2',
+      title: 'Java tools you often meet in DSA',
       intro: 'These tools make data structure implementations easier to work with.',
       cards: [
         ['Iterator', 'Traverse a collection without knowing its internal representation.'],

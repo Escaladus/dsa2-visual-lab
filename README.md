@@ -1,4 +1,4 @@
-# DSA2 Visual Lab
+# DSA Visual Lab
 
 An interactive React/Vite study site for Data Structures and Algorithms II. Explore graphs, DFS/BFS, PRE/POST events, trees, sorting, and algorithm complexity through visual explanations and runnable Java examples.
 
@@ -14,7 +14,7 @@ For code navigation, trace state, Java snippet synchronisation and development c
 
 The material is aligned with the supplied `dsaII_handout.pdf` by Simo Juvaste (University of Eastern Finland, autumn 2025, 89 pages). The author is identified on the supplied PDF's title page and shown beside its filename in every lesson's handout reference. Source authors are displayed when known. The [coverage map and implementation notes](docs/HANDOUT_ALIGNMENT.md) document the corresponding sections and identify topics covered at an introductory level. That companion document is in English.
 
-The site contains 22 topics and 31 standalone Java examples covering Set/Map, `equals`/`hashCode`, lists and queues, traversals, merge sort, Dijkstra/Floyd–Warshall, Prim/Kruskal, articulation points, matching, maximum flow, dynamic programming, strings, and files. Each example includes source code, expected output, complexity, assumptions, and a `.java` download.
+The site contains 24 topics and 32 standalone Java examples covering Set/Map, `equals`/`hashCode`, lists and queues, traversals, merge sort, Dijkstra/Floyd–Warshall, Prim/Kruskal, articulation points, matching, maximum flow, dynamic programming, strings, and files. Each example includes source code, expected output, complexity, assumptions, and a `.java` download.
 
 Run a downloaded example with JDK 11 or newer:
 
@@ -38,8 +38,11 @@ The [migration map](docs/TRA_MIGRATION.md) and [TRA contracts](docs/TRA_CONTRACT
 
 ## Features
 
-- A DSA2 topic roadmap.
+- A DSA topic roadmap.
+- A soft light theme and a dark theme. The header switch remembers the selected theme in the browser.
 - A supplementary **Designing algorithms** lesson in Fundamentals. Trace shortest-path BFS by hand, with a queue, parent links and matching pseudocode. Work through a recursive DFS count and practise drafting a solution before writing Java. Both worked examples run with TRA on Java 11+.
+- A **ListIterator** lesson in Linear structures finds `c` in `[a, c, d]`, then uses `previous()` to place the cursor before `c` and insert `b`. Each animated step shows the cursor gap, both neighbouring indices and the Java call. The same example is downloadable for Java 11+.
+- **A pause between repeats** is a Java exercise below the ListIterator animation. **Run** compiles the edited method and checks six playlists in a Web Worker. The browser loads OpenJDK 21 from the CheerpJ CDN on demand and runs the code locally, so the site works on GitHub Pages without a grading backend. The downloadable exercise and checker run with `java PlaylistPause.java` on JDK 11+. [CheerpJ](https://cheerpj.com/docs/overview)
 - An interactive Big O chart on linear axes with a shared input size `n` and optional exponential and factorial curves. Fast curves can extend beyond the chart so slower growth remains easy to see. The table shows all values at the selected `n`.
 - A recurrence-tree lab in the Recursion topic compares `T(n−1)+1`, `2T(n/2)+1`, `2T(n−1)+1`, and `2T(n/2)+n`, with `T(1)=1`. Left-hand annotations explain depth and level count; the horizontal annotation shows calls per level and maximum width. Reveal levels manually or every 850 ms, compare local and level work, and derive the full sum and time bound. All nodes remain individually drawn, including the 255-call example, with stable positions, internal scrolling, dragging, and manual 25–150% zoom. Java fragments count abstract work units; they do not measure machine instructions. Inputs are 1, 2, 4, and 8. The three languages preserve the selected example, input, level, scale, and view; mobile places the work table below the diagram.
 - A five-question time complexity quiz with Java examples, multiple-choice answers, explanations, a final score, and retries in all three languages.
@@ -59,7 +62,7 @@ The [migration map](docs/TRA_MIGRATION.md) and [TRA contracts](docs/TRA_CONTRACT
 - A collapsed **Practice: applications and DFS/BFS comparison** block below the main workspace retains the advanced shared-graph lab, five examples, common start/scope/neighbour order and separately saved DFS/BFS positions. Opening practice does not replace the basic illustration.
 - Guided graph moments, optional tree/back/forward/cross labels, the undirected parent-edge exception, a full-results comparison, target/path highlighting and five application scenarios cover reachability, shortest unweighted paths, undirected components, cycle witnesses and topological order. Other BFS forest roots retain infinite distance from the original start. Directed traversal trees are not presented as SCCs. The native-order basic core uses O(V) space. `TraTraversalExample.java` supplies the extended methods: its explicit sorted-neighbour preparation takes O(V + E + Σ d(v) log(d(v) + 1)) time and O(V + E) space; the full traversal core afterwards is Θ(V + E). Edge classes are keyed by physical TRA Edge objects. `TraRecursiveDfsExample.java` supplies the basic iterator/visited-map lesson; `TraBfsExample.java` builds the actual A–H fixture. Both final results and intermediate colours, queue states and saved caller positions are checked against Java 11 execution.
 - A separate 12-question graph quiz uses fixed visual states, explanations for each wrong choice and post-check edge classification. Previous questions, pending choices, checked answers and results survive language changes. The original 15-question recursion review remains in the recursion topic.
-- The DFS topic includes a downloadable Java coding task: implement one recursive method that counts distinct reachable vertices using the course's `traj.jar`. The ZIP contains a starter, a portable JDK 11+ checker and English and Finnish README files. Checks run locally with `java -Dfile.encoding=UTF-8 Check.java en` (or `ru` / `fi`), explain failed cases and can be rerun freely after edits. The website shows the task and graph; it does not execute submitted Java. Existing visualisations and quizzes are preserved.
+- The DFS topic includes a downloadable Java coding task: implement one recursive method that counts distinct reachable vertices using the course's `traj.jar`. The ZIP contains a starter, a portable JDK 11+ checker and English and Finnish README files. Checks run locally with `java -Dfile.encoding=UTF-8 Check.java en` (or `ru` / `fi`), explain failed cases and can be rerun freely after edits.
 - Connected components, cycles, shortest paths, and topological ordering.
 - Java tools: Iterator, Comparable, Comparator, and generics.
 
@@ -87,7 +90,7 @@ npm run preview
 
 `.github/workflows/deploy.yml` builds and uploads `dist` in the `build` job, then deploys the `github-pages` artifact in a separate job with `needs: build`. This avoids starting the artifact lookup immediately after upload in the same job ([upstream issue](https://github.com/actions/deploy-pages/issues/451)). Pages write and OIDC permissions belong to deployment; the build only reads Pages metadata.
 
-After changing the workflow, push it and start a new run using **Actions → Deploy DSA2 Visual Lab to GitHub Pages → Run workflow**. Existing runs retain their original workflow definition. With the separate jobs, use **Re-run failed jobs** to retry deployment while its uploaded artifact is still available; if it has expired, start a new workflow run to rebuild and upload it.
+After changing the workflow, push it and start a new run using **Actions → Deploy DSA Visual Lab to GitHub Pages → Run workflow**. Existing runs retain their original workflow definition. With the separate jobs, use **Re-run failed jobs** to retry deployment while its uploaded artifact is still available; if it has expired, start a new workflow run to rebuild and upload it.
 
 ## Tests
 

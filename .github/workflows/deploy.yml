@@ -1,4 +1,4 @@
-name: Deploy DSA2 Visual Lab to GitHub Pages
+name: Deploy DSA Visual Lab to GitHub Pages
 
 on:
   push:

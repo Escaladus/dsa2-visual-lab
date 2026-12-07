@@ -39,19 +39,26 @@ function ExampleTree({ label }) {
           y1={nodes[from][1]}
           x2={nodes[to][0]}
           y2={nodes[to][1]}
-          stroke="#8ca6ce"
+          stroke="var(--exercise-edge)"
           strokeWidth="2"
         />
       ))}
       {nodes.map(([x, y], index) => (
         <g key={index}>
-          <circle cx={x} cy={y} r="25" fill="#152238" stroke="#8ca6ce" strokeWidth="2" />
+          <circle
+            cx={x}
+            cy={y}
+            r="25"
+            fill="var(--exercise-node)"
+            stroke="var(--exercise-edge)"
+            strokeWidth="2"
+          />
           <text
             x={x}
             y={y + 1}
             textAnchor="middle"
             dominantBaseline="middle"
-            fill="#fff"
+            fill="var(--exercise-node-text)"
             fontSize="20"
             fontWeight="600"
           >

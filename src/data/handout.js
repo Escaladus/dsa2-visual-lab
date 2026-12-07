@@ -13,6 +13,7 @@ export const handoutSections = {
   recursion: { section: '1.3', pages: '12–18' },
   complexity: { section: '1.2–1.5', pages: '4–24' },
   'sorted-lists': { section: '1.6', pages: '25–26' },
+  'list-iterator': { supplementary: true },
   'sets-maps': { section: '1.6, 2.2', pages: '25–26, 30' },
   trees: { section: '1.6, 2.4', pages: '26, 38–41' },
   heap: { section: '1.6, 2.3, 3.1', pages: '26, 33–35, 48–50' },

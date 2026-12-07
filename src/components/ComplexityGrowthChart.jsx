@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { growthInputAxis } from '../utils/complexityGrowth.js'
+import { useTheme } from '../ThemeContext.jsx'
 
 const plotBounds = (width, height) => ({
   left: width < 360 ? 51 : 61,
@@ -19,6 +20,9 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
   const { width, height } = canvas.getBoundingClientRect()
   const context = canvas.getContext('2d')
   if (!width || !height || !context) return
+  const styles = getComputedStyle(canvas)
+  const paint = name => styles.getPropertyValue(name).trim()
+  const curves = series.map(curve => ({ ...curve, color: paint(curve.color) }))
 
   const pixels = window.devicePixelRatio || 1
   canvas.width = Math.round(width * pixels)
@@ -36,7 +40,7 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
   const format = value => (value >= 1e9 ? scientific : short).format(value)
 
   context.font = '12px system-ui, sans-serif'
-  context.fillStyle = '#b7c8e3'
+  context.fillStyle = paint('--chart-label')
   context.textBaseline = 'middle'
   context.textAlign = 'left'
   context.fillText(labels.work, 12, 14)
@@ -44,7 +48,7 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
   context.fillText(labels.input, (left + right) / 2, height - 10)
 
   context.lineWidth = 1
-  context.strokeStyle = '#283951'
+  context.strokeStyle = paint('--chart-grid')
   context.textAlign = 'right'
   for (const tick of axis.ticks) {
     line(context, left, y(tick), right, y(tick))
@@ -57,14 +61,14 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
     context.textAlign = division === 0 ? 'left' : division === divisions ? 'right' : 'center'
     context.fillText(format(tick), x(tick), bottom + 16)
   }
-  context.strokeStyle = '#5c7091'
+  context.strokeStyle = paint('--chart-axis')
   line(context, left, top, left, bottom)
   line(context, left, bottom, right, bottom)
 
   context.lineWidth = 2.4
   context.lineJoin = 'round'
   const exits = []
-  for (const { id, work, color, dash, integer } of series) {
+  for (const { id, work, color, dash, integer } of curves) {
     const samples = integer ? end - 1 : Math.max(1, Math.floor(right - left))
     let previousInput = 1
     let previousWork = work(1)
@@ -89,15 +93,16 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
     context.stroke()
   }
 
-  context.strokeStyle = '#c9d8ef'
+  context.strokeStyle = paint('--chart-selection')
   context.lineWidth = 1
   context.setLineDash([3, 5])
   line(context, x(n), top, x(n), bottom)
   context.setLineDash([])
-  for (const { work, color } of series) {
+  const markerFill = paint('--chart-background')
+  for (const { work, color } of curves) {
     const value = work(n)
     if (value > axis.limit) continue
-    context.fillStyle = '#0a1424'
+    context.fillStyle = markerFill
     context.strokeStyle = color
     context.lineWidth = 2
     context.beginPath()
@@ -117,7 +122,7 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
       context.fillText(exit.id, exit.x, top - 10)
       labelStart = exit.x + halfWidth + 8
     }
-    const endpoints = series
+    const endpoints = curves
       .map(({ id, color, work }) => ({ id, color, value: work(end) }))
       .filter(({ value }) => value <= axis.limit)
       .map(endpoint => ({ ...endpoint, y: y(endpoint.value) }))
@@ -140,6 +145,7 @@ function drawChart(canvas, { n, end, series, axis, locale, labels }) {
 
 export default function ComplexityGrowthChart({ n, end, series, axis, locale, labels, onSelect }) {
   const canvas = useRef(null)
+  const { theme } = useTheme()
   useEffect(() => {
     const element = canvas.current
     const draw = () => drawChart(element, { n, end, series, axis, locale, labels })
@@ -147,7 +153,7 @@ export default function ComplexityGrowthChart({ n, end, series, axis, locale, la
     observer.observe(element)
     draw()
     return () => observer.disconnect()
-  }, [n, end, series, axis, locale, labels])
+  }, [n, end, series, axis, locale, labels, theme])
 
   function chooseSize(event) {
     const bounds = event.currentTarget.getBoundingClientRect()

@@ -4,10 +4,7 @@ import { callInspectionTranslations } from '../i18n/callInspection.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { formatMessage } from '../i18n/index.js'
 
-const color = n => ({
-  '--call-fill': `hsl(${(n * 53 + 185) % 360} 34% 21%)`,
-  '--call-stroke': `hsl(${(n * 53 + 185) % 360} 65% 70%)`,
-})
+const color = n => ({ '--call-hue': (n * 53 + 185) % 360 })
 const callName = (kind, node) => `${kind}(${node.n}) #${node.id + 1}`
 const clampZoom = value => Math.max(0.15, Math.min(2, value))
 

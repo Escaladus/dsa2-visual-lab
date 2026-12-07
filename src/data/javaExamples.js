@@ -28,6 +28,12 @@ export const javaExamples = [
     output: '[1, 2, 3, 7, 8]\n[2]\n[]',
   },
   {
+    id: 'listIterator',
+    className: 'ListIteratorExample',
+    topics: ['list-iterator'],
+    output: '[c, c, c]\n[a, b, c, d]',
+  },
+  {
     id: 'setOperations',
     className: 'SetOperationsExample',
     topics: ['sets-maps', 'sets'],

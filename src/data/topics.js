@@ -7,6 +7,7 @@ export const topics = [
   { id: 'complexity', group: 0 },
   { id: 'recursion', group: 0 },
   { id: 'sorted-lists', group: 1 },
+  { id: 'list-iterator', group: 1 },
   { id: 'sets-maps', group: 1 },
   { id: 'trees', group: 2 },
   { id: 'heap', group: 2 },

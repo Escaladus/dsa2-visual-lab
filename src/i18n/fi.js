@@ -5,22 +5,30 @@ import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
 import { algorithmDesignTranslations } from './algorithmDesign.js'
+import { listIteratorTranslations } from './listIterator.js'
 
 const base = {
   algorithmDesign: algorithmDesignTranslations.fi,
   recursion: recursionTranslations.fi,
-  examples: recursionTranslations.fi.examples,
+  listIterator: listIteratorTranslations.fi,
+  examples: {
+    ...recursionTranslations.fi.examples,
+    listIterator: listIteratorTranslations.fi.example,
+  },
   heap: heapTranslations.fi,
   complexityQuiz: complexityQuizTranslations.fi,
   sorting: sortingTranslations.fi,
   ui: {
     language: 'Kieli',
+    lightTheme: 'Vaalea teema',
+    darkTheme: 'Tumma teema',
+    supplementary: 'Täydentävä oppimateriaali',
     topics: 'Aiheet',
     examples: 'React- ja Java-esimerkit',
     footer: 'Tekijä:',
     courseCredit: 'Perustuu UEF:n Tietorakenteet ja algoritmit II -kurssin materiaaleihin.',
     aiCredit: 'Kehitetty OpenAI Codexin avustuksella.',
-    description: 'DSA2 Visual Lab — opi tietorakenteita ja algoritmeja vuorovaikutteisesti',
+    description: 'DSA Visual Lab — opi tietorakenteita ja algoritmeja vuorovaikutteisesti',
     back: '← Takaisin',
     next: 'Seuraava askel →',
     forward: 'Eteenpäin →',
@@ -62,11 +70,12 @@ const base = {
   },
   groups: ['Perusteet', 'Lineaariset rakenteet', 'Puut', 'Algoritmit', 'Verkot', 'Java'],
   topics: [
-    ['DSA2-oppimiskartta', 'Mitä opiskella ja miksi'],
+    ['DSA-oppimiskartta', 'Mitä opiskella ja miksi'],
     algorithmDesignTranslations.fi.topic,
     ['Aikavaativuus', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.fi.topic,
     ['Järjestetyt listat', 'Kaksi osoitinta, yhdiste ilman sort/set/map-operaatioita'],
+    listIteratorTranslations.fi.topic,
     ['Set, Map ja hajautus', 'equals/hashCode, yksikäsitteisyys, haku'],
     ['Puut ja läpikäynnit', 'Esijärjestys, sisäjärjestys, jälkijärjestys'],
     ['Keko ja PriorityQueue', 'Minimi/maksimi, lisäys, poisto'],
@@ -75,7 +84,7 @@ const base = {
     ['DFS + pre/post', 'Syvyys, rekursio, pino, saapuminen ja poistuminen'],
     ['BFS', 'Leveys, jono, lyhimmät polut painottomassa verkossa'],
     ['Verkko-ongelmat', 'Komponentit, syklit, topologinen järjestys'],
-    ['DSA2:n Java-työkalut', 'Iterator, Comparable, Comparator, geneerisyys'],
+    ['DSA:n Java-työkalut', 'Iterator, Comparable, Comparator, geneerisyys'],
   ],
   roadmap: [
     algorithmDesignTranslations.fi.roadmap,
@@ -89,6 +98,7 @@ const base = {
   pages: {
     'algorithm-design': algorithmDesignTranslations.fi.page,
     recursion: recursionTranslations.fi.page,
+    'list-iterator': listIteratorTranslations.fi.page,
     overview: {
       title: 'Ymmärrä algoritmi ulkoa opettelun sijaan',
       intro:
@@ -263,7 +273,7 @@ const base = {
       ],
     },
     'java-tools': {
-      title: 'DSA2:ssa usein tarvittavat Java-työkalut',
+      title: 'DSA:ssa usein tarvittavat Java-työkalut',
       intro: 'Nämä työkalut helpottavat tietorakenteiden toteuttamista ja käyttöä.',
       cards: [
         ['Iterator', 'Käy kokoelma läpi tuntematta sen sisäistä toteutusta.'],

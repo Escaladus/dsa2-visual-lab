@@ -12,7 +12,11 @@ import { topics } from '../src/data/topics.js'
 import { readTraLibrary } from '../scripts/tra-library.mjs'
 
 test('technical reference files and optional JDK comparison placement stay available', () => {
-  assert.equal(javaExamples.length, 31, 'The original standalone catalogue stays intact')
+  assert.equal(
+    javaExamples.length,
+    32,
+    'The standalone catalogue includes the ListIterator example',
+  )
   assert.deepEqual(
     readdirSync('src/tra-examples')
       .filter(name => name.endsWith('.java'))

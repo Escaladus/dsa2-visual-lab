@@ -8,7 +8,6 @@ export const algorithmDesignTranslations = {
         'Разберём, как превратить задачу в решение, которое можно проверить вручную, объяснить и только потом записать на Java.',
       cards: [],
     },
-    supplementary: 'Дополнительный учебный материал',
     checklistTitle: 'План решения, который можно использовать снова',
     checklist: [
       ['Прочитай условие', 'Какой вопрос решаем? Что считаем правильным результатом?'],
@@ -134,7 +133,6 @@ export const algorithmDesignTranslations = {
         'Turn a problem into a solution you can trace by hand, explain, and then implement in Java.',
       cards: [],
     },
-    supplementary: 'Supplementary learning material',
     checklistTitle: 'A process you can reuse',
     checklist: [
       ['Read the problem', 'What question are you answering? What makes an answer correct?'],
@@ -267,7 +265,6 @@ export const algorithmDesignTranslations = {
         'Muotoile tehtävästä ratkaisu, jonka voit käydä läpi käsin, perustella ja toteuttaa Javalla.',
       cards: [],
     },
-    supplementary: 'Täydentävä oppimateriaali',
     checklistTitle: 'Suunnittelun muistilista',
     checklist: [
       ['Lue tehtävänanto', 'Mihin kysymykseen vastaat? Milloin tulos on oikea?'],

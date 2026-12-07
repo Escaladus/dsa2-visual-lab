@@ -74,7 +74,7 @@ export default function TraversalGraph({
             markerHeight="10"
             orient="auto"
           >
-            <path d="M0 0 L10 5 L0 10Z" fill="#8ee5c3" />
+            <path d="M0 0 L10 5 L0 10Z" fill="var(--accent-2)" />
           </marker>
         </defs>
         {edges.map(([u, v]) => {

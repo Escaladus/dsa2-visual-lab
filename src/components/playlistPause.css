@@ -1,0 +1,125 @@
+.playlist-pause {
+  margin-top: 20px;
+}
+
+.playlist-pause h2 {
+  margin: 0;
+}
+
+.playlist-pause > p,
+.playlist-hint > p {
+  line-height: 1.55;
+}
+
+.playlist-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.playlist-hint {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.playlist-pause summary {
+  cursor: pointer;
+}
+
+.playlist-hint p {
+  margin: 8px 0;
+}
+
+.playlist-pause label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.playlist-pause textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+  line-height: 1.55;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.playlist-actions {
+  align-items: center;
+  margin-top: 10px;
+}
+
+.playlist-actions button {
+  min-height: 42px;
+}
+
+.playlist-actions a {
+  margin-left: auto;
+}
+
+.playlist-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.playlist-result[data-result='passed'] {
+  border-color: var(--accent-2);
+}
+
+.playlist-result > p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.playlist-result dl,
+.playlist-result details {
+  margin: 8px 0 0;
+}
+
+.playlist-result dl div + div {
+  margin-top: 5px;
+}
+
+.playlist-result dt,
+.playlist-credit {
+  color: var(--muted);
+}
+
+.playlist-credit a {
+  color: var(--accent);
+}
+
+.playlist-result dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.playlist-result pre {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.playlist-credit {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .playlist-actions a {
+    margin-left: 0;
+  }
+}

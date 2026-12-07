@@ -14,10 +14,7 @@ import { formatMessage } from '../i18n/index.js'
 import { recursionExamples } from '../data/recursion.js'
 
 // Code, stack and tree render one immutable trace step; none of these panels advances it.
-const color = n => ({
-  '--call-fill': `hsl(${(n * 53 + 185) % 360} 34% 21%)`,
-  '--call-stroke': `hsl(${(n * 53 + 185) % 360} 65% 70%)`,
-})
+const color = n => ({ '--call-hue': (n * 53 + 185) % 360 })
 const callName = (kind, node) => `${kind}(${node.n}) #${node.id + 1}`
 
 export function RecursionCodePanel({ step, code, labels, context, kind }) {

@@ -5,23 +5,31 @@ import { complexityQuizTranslations } from './complexityQuiz.js'
 import { heapTranslations } from './heap.js'
 import { recursionTranslations } from './recursion.js'
 import { algorithmDesignTranslations } from './algorithmDesign.js'
+import { listIteratorTranslations } from './listIterator.js'
 
 const base = {
   algorithmDesign: algorithmDesignTranslations.ru,
   recursion: recursionTranslations.ru,
-  examples: recursionTranslations.ru.examples,
+  listIterator: listIteratorTranslations.ru,
+  examples: {
+    ...recursionTranslations.ru.examples,
+    listIterator: listIteratorTranslations.ru.example,
+  },
   heap: heapTranslations.ru,
   complexityQuiz: complexityQuizTranslations.ru,
   sorting: sortingTranslations.ru,
   ui: {
     language: 'Язык',
+    lightTheme: 'Светлая тема',
+    darkTheme: 'Тёмная тема',
+    supplementary: 'Дополнительный учебный материал',
     topics: 'Темы',
     examples: 'Примеры на React и Java',
     footer: 'Автор:',
     courseCredit:
       'По материалам курса «Структуры данных и алгоритмы II» Университета Восточной Финляндии (UEF).',
     aiCredit: 'Разработано при помощи OpenAI Codex.',
-    description: 'DSA2 Visual Lab — интерактивное изучение структур данных и алгоритмов',
+    description: 'DSA Visual Lab — интерактивное изучение структур данных и алгоритмов',
     back: '← Назад',
     next: 'Следующий шаг →',
     forward: 'Вперёд →',
@@ -62,11 +70,12 @@ const base = {
   },
   groups: ['Основа', 'Линейные структуры', 'Деревья', 'Алгоритмы', 'Графы', 'Java'],
   topics: [
-    ['Карта DSA2', 'Что и зачем учить'],
+    ['Карта DSA', 'Что и зачем учить'],
     algorithmDesignTranslations.ru.topic,
     ['Временная сложность', 'O(1), O(log n), O(n), O(n log n), O(n²)'],
     recursionTranslations.ru.topic,
     ['Отсортированные списки', 'Два указателя, union без sort/set/map'],
+    listIteratorTranslations.ru.topic,
     ['Set, Map и hashing', 'equals/hashCode, уникальность, поиск'],
     ['Деревья и обходы', 'Preorder, inorder, postorder'],
     ['Heap и PriorityQueue', 'Минимум/максимум, вставка, удаление'],
@@ -75,7 +84,7 @@ const base = {
     ['DFS + pre/post', 'Глубина, рекурсия, стек, времена входа/выхода'],
     ['BFS', 'Ширина, очередь, кратчайшие пути без весов'],
     ['Задачи на графах', 'Компоненты, циклы, топологический порядок'],
-    ['Java-инструменты DSA2', 'Iterator, Comparable, Comparator, generics'],
+    ['Java-инструменты DSA', 'Iterator, Comparable, Comparator, generics'],
   ],
   roadmap: [
     algorithmDesignTranslations.ru.roadmap,
@@ -89,6 +98,7 @@ const base = {
   pages: {
     'algorithm-design': algorithmDesignTranslations.ru.page,
     recursion: recursionTranslations.ru.page,
+    'list-iterator': listIteratorTranslations.ru.page,
     overview: {
       title: 'Понимать алгоритм, а не заучивать код',
       intro:
@@ -262,7 +272,7 @@ const base = {
       ],
     },
     'java-tools': {
-      title: 'Инструменты, которые часто встречаются в DSA2',
+      title: 'Инструменты, которые часто встречаются в DSA',
       intro:
         'Это не отдельные алгоритмы, но без них реализация структур данных быстро становится неудобной.',
       cards: [

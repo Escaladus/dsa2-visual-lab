@@ -61,7 +61,7 @@
   margin: 18px 0;
   padding: 14px 16px;
   border-inline-start: 3px solid var(--warn);
-  background: #1c2335;
+  background: light-dark(#fbf3e5, #1c2335);
 }
 
 .algorithm-design .design-counterexample p {
@@ -78,7 +78,7 @@
   padding: clamp(10px, 1.8vw, 18px);
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #0c1424;
+  background: light-dark(#fafcfb, #0c1424);
 }
 
 .design-targets {
@@ -100,7 +100,7 @@
 .design-step-controls button {
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid #536689;
+  border: 1px solid light-dark(#cedbd5, #536689);
   border-radius: 8px;
   background: var(--panel-2);
   color: var(--text);
@@ -112,8 +112,8 @@
 
 .design-targets button[aria-pressed='true'],
 .design-step-controls button:nth-child(2):enabled {
-  background: #bce0ff;
-  color: #091a33;
+  background: light-dark(#cfe1f0, #bce0ff);
+  color: light-dark(#22332d, #091a33);
   font-weight: 700;
 }
 
@@ -149,7 +149,7 @@
 }
 
 .algorithm-design .traversal-vertex.discovered > circle:not(.traversal-target-ring) {
-  fill: #233e59;
+  fill: light-dark(#dcebe6, #233e59);
 }
 
 .algorithm-design .traversal-vertex.discovered > text {
@@ -208,7 +208,7 @@
 .design-pseudocode li[aria-current='step'] {
   border-inline-start-color: var(--accent-2);
   border-radius: 3px;
-  background: #20354a;
+  background: light-dark(#dfe9f3, #20354a);
 }
 
 .design-step-feedback {
