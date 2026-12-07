@@ -10,6 +10,9 @@ import './listIterator.css'
 const code = javaLessonExcerpt(exampleSource)
 const lines = code.split('\n').map(line => line.trim())
 const lastStep = listIteratorSteps.length - 1
+const indexedInsertion = `List<String> letters = new ArrayList<>(List.of("a", "c", "d"));
+ListIterator<String> it = letters.listIterator(1);
+it.add("b");`
 
 function CursorBoard({ step, labels, moving }) {
   const { letters, cursor, returned, id } = step
@@ -158,8 +161,9 @@ export default function ListIteratorLesson() {
         <h3>{labels.shortcut}</h3>
         <p>{labels.shortcutNote}</p>
         <pre className="code-block" tabIndex={0}>
-          <code>{'letters.listIterator(1).add("b");'}</code>
+          <code>{indexedInsertion}</code>
         </pre>
+        <p>{labels.shortcutResult}</p>
       </div>
     </section>
   )

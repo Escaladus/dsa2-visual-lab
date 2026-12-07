@@ -28,9 +28,11 @@ export const listIteratorTranslations = {
       afterInsert:
         'Проверяем следующим вызовом next(). Он читает «c» справа от курсора и переносит курсор за «c».',
     },
-    shortcut: 'Если позиция уже известна',
+    shortcut: 'Та же вставка, если индекс уже известен',
     shortcutNote:
-      'На исходном списке listIterator(1) сразу ставит курсор перед элементом с индексом 1, то есть перед «c». После вставки next() вернёт «c», а previous() при первом движении влево вернёт «b». Для вставки нужен изменяемый список, например ArrayList.',
+      'В анимации мы нашли «c» и вызвали previous(), чтобы поставить курсор перед ним (a | c d). Возьмём исходный список [a, c, d] заново. Индексы начинаются с нуля, поэтому у «c» индекс 1. Вызов listIterator(1) сразу ставит курсор в тот же промежуток.',
+    shortcutResult:
+      'Теперь add("b") вставляет «b» между «a» и «c». Получается тот же список [a, b, c, d], и курсор снова перед «c» (a b | c d).',
     link: 'Посмотреть вставку через ListIterator',
     example: [
       'Вставка в позиции курсора',
@@ -67,9 +69,11 @@ export const listIteratorTranslations = {
       afterInsert:
         'Call next() to check. It reads “c” to the right of the cursor and moves the cursor past it.',
     },
-    shortcut: 'When you already know the position',
+    shortcut: 'The same insertion when the index is known',
     shortcutNote:
-      'On the original list, listIterator(1) starts immediately before index 1, which holds “c”. After insertion, a first move with next() would return “c”, and a first move with previous() would return “b”. Use a mutable list, such as ArrayList, for insertion.',
+      'In the animation, we found “c” and called previous() to put the cursor before it (a | c d). Start again with the original list [a, c, d]. Indices start at zero, so “c” is at index 1. Calling listIterator(1) puts the cursor straight into the same gap.',
+    shortcutResult:
+      'Now add("b") inserts “b” between “a” and “c”. The result is the same list [a, b, c, d], with the cursor before “c” again (a b | c d).',
     link: 'Explore insertion with ListIterator',
     example: [
       'Insert at the cursor',
@@ -107,9 +111,11 @@ export const listIteratorTranslations = {
       afterInsert:
         'Tarkista seuraavalla next()-kutsulla. Se lukee alkion ”c” kohdistimen oikealta puolelta ja siirtää kohdistimen sen ohi.',
     },
-    shortcut: 'Kun paikka on jo tiedossa',
+    shortcut: 'Sama lisäys, kun indeksi on tiedossa',
     shortcutNote:
-      'Alkuperäisessä listassa listIterator(1) aloittaa heti indeksin 1 eli alkion ”c” edestä. Lisäyksen jälkeen ensimmäinen next() palauttaisi ”c”:n ja ensimmäinen previous() palauttaisi ”b”:n. Lisäys vaatii muokattavan listan, kuten ArrayListin.',
+      'Animaatiossa etsimme alkion ”c” ja siirsimme kohdistimen sen eteen previous()-kutsulla (a | c d). Aloitetaan uudelleen alkuperäisestä listasta [a, c, d]. Indeksit alkavat nollasta, joten alkion ”c” indeksi on 1. Kutsu listIterator(1) asettaa kohdistimen suoraan samaan väliin.',
+    shortcutResult:
+      'Nyt add("b") lisää alkion ”b” alkioiden ”a” ja ”c” väliin. Tuloksena on sama lista [a, b, c, d], ja kohdistin on jälleen alkion ”c” edessä (a b | c d).',
     link: 'Katso lisäys ListIteratorilla',
     example: [
       'Lisäys kohdistimen kohdalle',

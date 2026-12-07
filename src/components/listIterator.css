@@ -211,12 +211,14 @@
 }
 
 .list-iterator-shortcut p {
-  margin: 0 0 9px;
+  margin: 0;
   line-height: 1.55;
 }
 
 .list-iterator-shortcut pre {
-  margin: 0;
+  margin: 9px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1100px) {
