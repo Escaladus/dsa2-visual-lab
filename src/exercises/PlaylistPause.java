@@ -65,7 +65,7 @@ public class PlaylistPause {
             }
             return;
         }
-        StringBuilder line = new StringBuilder("DSA_PLAYLIST_PAUSE ").append(status);
+        StringBuilder line = new StringBuilder("DSA_JAVA_EXERCISE ").append(status);
         for (Object field : fields) {
             byte[] bytes = String.valueOf(field).getBytes(StandardCharsets.UTF_8);
             line.append(' ').append(Base64.getEncoder().encodeToString(bytes));

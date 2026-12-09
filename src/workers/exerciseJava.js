@@ -8,7 +8,7 @@ self.addEventListener(
       console[method] = (...parts) => {
         const text = parts.map(String).join(' ').slice(0, 8000)
         const ordinary = text.split(/\r?\n/).filter(line => {
-          if (!line.startsWith('DSA_PLAYLIST_PAUSE ')) return true
+          if (!line.startsWith('DSA_JAVA_EXERCISE ')) return true
           report = line
           return false
         })

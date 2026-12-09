@@ -1,6 +1,4 @@
-export const playlistFilename = 'PlaylistPause.java'
-
-export function playlistProgram(template, method) {
+export function exerciseProgram(template, method) {
   const lines = template.split('\n')
   const start = lines.findIndex(line => line.trim() === '// lesson:start')
   const end = lines.findIndex(line => line.trim() === '// lesson:end')
@@ -10,8 +8,8 @@ export function playlistProgram(template, method) {
   }
 }
 
-export function readPlaylistReport(line) {
-  const record = line.match(/^DSA_PLAYLIST_PAUSE (passed|mismatch|exception) ([A-Za-z0-9+/= ]+)$/)
+export function readExerciseReport(line) {
+  const record = line.match(/^DSA_JAVA_EXERCISE (passed|mismatch|exception) ([A-Za-z0-9+/= ]+)$/)
   if (!record) return null
   let fields
   try {
@@ -39,10 +37,13 @@ export function readPlaylistReport(line) {
   }
 }
 
-export function readPlaylistCompilerError(output, lineOffset, method) {
-  const error = output.match(/(?:^|\n)(?:\/str\/)?PlaylistPause\.java:(\d+): error: (.+)/)
+export function readExerciseCompilerError(output, filename, lineOffset, method) {
+  const diagnostics = output.matchAll(/^(.+):(\d+): error: (.+)/gm)
+  const error = [...diagnostics].find(
+    ([, sourcePath]) => sourcePath.split(/[\\/]/).at(-1) === filename,
+  )
   if (!error) return null
-  const position = Number(error[1]) - lineOffset
+  const position = Number(error[2]) - lineOffset
   const line = position >= 1 && position <= method.split('\n').length ? position : null
-  return { kind: 'compile', line, detail: error[2] }
+  return { kind: 'compile', line, detail: error[3] }
 }

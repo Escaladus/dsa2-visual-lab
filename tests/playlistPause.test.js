@@ -6,12 +6,12 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { javaLessonExcerpt } from '../src/utils/javaLesson.js'
 import {
-  playlistFilename,
-  playlistProgram,
-  readPlaylistCompilerError,
-  readPlaylistReport,
-} from '../src/utils/playlistPause.js'
+  exerciseProgram,
+  readExerciseCompilerError,
+  readExerciseReport,
+} from '../src/utils/browserJavaExercise.js'
 
+const playlistFilename = 'PlaylistPause.java'
 const template = readFileSync(
   new URL('../src/exercises/PlaylistPause.java', import.meta.url),
   'utf8',
@@ -32,17 +32,18 @@ const solution = `static void insertPause(List<String> tracks) {
 
 test('Playlist exercise wraps the method and maps compiler lines back to the editor', () => {
   const starter = javaLessonExcerpt(template)
-  const { source, lineOffset } = playlistProgram(template, starter)
+  const { source, lineOffset } = exerciseProgram(template, starter)
   assert.equal(source.split('\n')[lineOffset], starter.split('\n')[0])
   assert.deepEqual(
-    readPlaylistCompilerError(
+    readExerciseCompilerError(
       `/str/PlaylistPause.java:${lineOffset + 2}: error: ';' expected`,
+      playlistFilename,
       lineOffset,
       starter,
     ),
     { kind: 'compile', line: 2, detail: "';' expected" },
   )
-  assert.equal(readPlaylistReport('DSA_PLAYLIST_PAUSE passed a'), null)
+  assert.equal(readExerciseReport('DSA_JAVA_EXERCISE passed a'), null)
 })
 
 test(
@@ -53,14 +54,14 @@ test(
     try {
       const file = join(directory, playlistFilename)
       function check(method) {
-        const { source } = playlistProgram(template, method)
+        const { source } = exerciseProgram(template, method)
         writeFileSync(file, source)
         const result = spawnSync('java', ['--source', '11', file, '--browser'], {
           encoding: 'utf8',
           timeout: 10000,
         })
         assert.equal(result.status, 0, result.stderr)
-        return readPlaylistReport(result.stdout.trim())
+        return readExerciseReport(result.stdout.trim())
       }
 
       assert.deepEqual(check(solution), { kind: 'passed', total: 6 })

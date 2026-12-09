@@ -1,13 +1,9 @@
-export const playlistPauseTranslations = {
+export const browserJavaTranslations = {
   ru: {
-    title: 'Пауза между повторами',
-    task: 'Дополни метод с помощью ListIterator. Вставь «pause» между первой парой одинаковых соседних треков. Если такой пары нет, оставь список как есть.',
     editor: 'Твой метод Java',
     run: 'Запустить',
     stop: 'Остановить',
     reset: 'Сбросить код',
-    hint: 'Подсказка о курсоре',
-    clue: 'next() прочитал второй «rock». Курсор теперь справа от обоих треков. Как переместить его в промежуток между ними перед add()?',
     results: 'Результаты тестов',
     idle: 'Дополни метод и нажми «Запустить».',
     goToLine: 'К строке {line}',
@@ -30,14 +26,10 @@ export const playlistPauseTranslations = {
     download: 'Скачать Java с тестами',
   },
   en: {
-    title: 'A pause between repeats',
-    task: 'Complete the method using a ListIterator. Insert “pause” between the first pair of identical adjacent tracks. Leave the list as it is if no such pair exists.',
     editor: 'Your Java method',
     run: 'Run',
     stop: 'Stop',
     reset: 'Reset code',
-    hint: 'Cursor hint',
-    clue: 'next() has read the second “rock”. The cursor is to the right of both tracks. How can you move it into the gap between them before calling add()?',
     results: 'Test results',
     idle: 'Complete the method, then press Run.',
     goToLine: 'Go to line {line}',
@@ -60,14 +52,10 @@ export const playlistPauseTranslations = {
     download: 'Download Java with tests',
   },
   fi: {
-    title: 'Tauko toistuvien kappaleiden väliin',
-    task: 'Täydennä metodi ListIteratorin avulla. Lisää ”pause” ensimmäisen peräkkäisen samanlaisen kappaleparin väliin. Jos tällaista paria ei ole, jätä lista ennalleen.',
     editor: 'Oma Java-metodisi',
     run: 'Suorita',
     stop: 'Pysäytä',
     reset: 'Palauta koodi',
-    hint: 'Vihje kohdistimesta',
-    clue: 'next() luki toisen ”rock”-kappaleen. Kohdistin on molempien kappaleiden oikealla puolella. Miten siirrät sen niiden väliin ennen add()-kutsua?',
     results: 'Testitulokset',
     idle: 'Täydennä metodi ja paina Suorita.',
     goToLine: 'Siirry riville {line}',
@@ -88,5 +76,47 @@ export const playlistPauseTranslations = {
     actual: 'Tulos',
     output: 'Javan tuloste',
     download: 'Lataa Java-tiedosto testeineen',
+  },
+}
+
+export const playlistPauseTranslations = {
+  ru: {
+    title: 'Пауза между повторами',
+    task: 'Дополни метод с помощью ListIterator. Вставь «pause» между первой парой одинаковых соседних треков. Если такой пары нет, оставь список как есть.',
+    hint: 'Подсказка о курсоре',
+    clue: 'next() прочитал второй «rock». Курсор теперь справа от обоих треков. Как переместить его в промежуток между ними перед add()?',
+  },
+  en: {
+    title: 'A pause between repeats',
+    task: 'Complete the method using a ListIterator. Insert “pause” between the first pair of identical adjacent tracks. Leave the list as it is if no such pair exists.',
+    hint: 'Cursor hint',
+    clue: 'next() has read the second “rock”. The cursor is to the right of both tracks. How can you move it into the gap between them before calling add()?',
+  },
+  fi: {
+    title: 'Tauko toistuvien kappaleiden väliin',
+    task: 'Täydennä metodi ListIteratorin avulla. Lisää ”pause” ensimmäisen peräkkäisen samanlaisen kappaleparin väliin. Jos tällaista paria ei ole, jätä lista ennalleen.',
+    hint: 'Vihje kohdistimesta',
+    clue: 'next() luki toisen ”rock”-kappaleen. Kohdistin on molempien kappaleiden oikealla puolella. Miten siirrät sen niiden väliin ennen add()-kutsua?',
+  },
+}
+
+export const pendingSubmissionsTranslations = {
+  ru: {
+    title: 'Кто ещё не сдал работу?',
+    task: 'В множестве enrolled — участники курса, в submitted — те, кто сдал работу. Верни новое множество участников, которых нет в submitted. Порядок имён произвольный. Оба входных множества должны остаться прежними.',
+    hint: 'Подсказка о разности множеств',
+    clue: 'Начни с копии enrolled. Метод removeAll() удаляет из множества все элементы, которые входят в переданное ему множество.',
+  },
+  en: {
+    title: 'Who still needs to submit?',
+    task: 'The enrolled set contains the course participants. The submitted set contains those who handed in the assignment. Return a new set of enrolled participants absent from submitted. Any order is accepted. Leave both input sets unchanged.',
+    hint: 'Hint about set difference',
+    clue: 'Start with a copy of enrolled. The removeAll() method removes every element also in the set you pass to it.',
+  },
+  fi: {
+    title: 'Kuka ei ole vielä palauttanut tehtävää?',
+    task: 'Joukko enrolled sisältää kurssin osallistujat ja joukko submitted tehtävän palauttaneet. Palauta uutena joukkona ne osallistujat, jotka puuttuvat joukosta submitted. Nimien järjestys on vapaa. Säilytä molemmat syötejoukot ennallaan.',
+    hint: 'Vihje joukkojen erotuksesta',
+    clue: 'Aloita kopioimalla enrolled. Metodi removeAll() poistaa joukosta kaikki alkiot, jotka kuuluvat parametrina annettuun joukkoon.',
   },
 }

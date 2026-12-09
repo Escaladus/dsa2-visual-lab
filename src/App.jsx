@@ -27,7 +27,7 @@ const GraphBasicsLesson = lazy(() => import('./components/GraphBasicsLesson.jsx'
 const GraphApplicationsLab = lazy(() => import('./components/GraphApplicationsLab.jsx'))
 const AlgorithmDesignLesson = lazy(() => import('./components/AlgorithmDesignLesson.jsx'))
 const ListIteratorLesson = lazy(() => import('./components/ListIteratorLesson.jsx'))
-const PlaylistPauseExercise = lazy(() => import('./components/PlaylistPauseExercise.jsx'))
+const BrowserJavaExercise = lazy(() => import('./components/BrowserJavaExercise.jsx'))
 
 // Inline code stays text, including Java generics such as List<T>.
 function InlineText({ children }) {
@@ -124,7 +124,7 @@ function Lesson({ topic, onOpen, exercise }) {
       {id === 'list-iterator' && (
         <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
           <ListIteratorLesson onOpen={onOpen} />
-          <PlaylistPauseExercise />
+          <BrowserJavaExercise exercise="playlistPause" />
         </Suspense>
       )}
       {id === 'trees' && (
@@ -197,6 +197,11 @@ function Lesson({ topic, onOpen, exercise }) {
         </div>
       )}
 
+      {id === 'sets' && (
+        <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
+          <BrowserJavaExercise exercise="pendingSubmissions" />
+        </Suspense>
+      )}
       {id === 'recursion' && (
         <>
           <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>

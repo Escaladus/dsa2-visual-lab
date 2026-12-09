@@ -5,29 +5,51 @@ import { syntaxHighlighting } from '@codemirror/language'
 import { setDiagnostics } from '@codemirror/lint'
 import { Compartment, EditorState } from '@codemirror/state'
 import { classHighlighter } from '@lezer/highlight'
-import template from '../exercises/PlaylistPause.java?raw'
-import download from '../exercises/PlaylistPause.java?url&no-inline'
+import playlistTemplate from '../exercises/PlaylistPause.java?raw'
+import playlistDownload from '../exercises/PlaylistPause.java?url&no-inline'
+import pendingTemplate from '../exercises/PendingSubmissions.java?raw'
+import pendingDownload from '../exercises/PendingSubmissions.java?url&no-inline'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { formatMessage } from '../i18n/index.js'
-import { playlistPauseTranslations } from '../i18n/playlistPause.js'
+import {
+  browserJavaTranslations,
+  pendingSubmissionsTranslations,
+  playlistPauseTranslations,
+} from '../i18n/browserJavaExercise.js'
 import { javaLessonExcerpt } from '../utils/javaLesson.js'
 import {
-  playlistFilename,
-  playlistProgram,
-  readPlaylistCompilerError,
-  readPlaylistReport,
-} from '../utils/playlistPause.js'
-import './playlistPause.css'
+  exerciseProgram,
+  readExerciseCompilerError,
+  readExerciseReport,
+} from '../utils/browserJavaExercise.js'
+import './browserJavaExercise.css'
 
-const starter = javaLessonExcerpt(template)
-const draftKey = 'dsa-playlist-pause-draft'
-
-function readDraft() {
-  try {
-    return localStorage.getItem(draftKey) ?? starter
-  } catch {
-    return starter
-  }
+const exercises = {
+  playlistPause: {
+    filename: 'PlaylistPause.java',
+    template: playlistTemplate,
+    starter: javaLessonExcerpt(playlistTemplate),
+    download: playlistDownload,
+    draftKey: 'dsa-playlist-pause-draft',
+    translations: playlistPauseTranslations,
+    exampleInput: '[jazz, rock, rock, pop]',
+    exampleExpected: (
+      <>
+        [jazz, rock, <mark>pause</mark>, rock, pop]
+      </>
+    ),
+    hintExample: 'jazz rock rock | pop',
+  },
+  pendingSubmissions: {
+    filename: 'PendingSubmissions.java',
+    template: pendingTemplate,
+    starter: javaLessonExcerpt(pendingTemplate),
+    download: pendingDownload,
+    draftKey: 'dsa-pending-submissions-draft',
+    translations: pendingSubmissionsTranslations,
+    exampleInput: 'enrolled = {Aino, Mika, Olli}\nsubmitted = {Mika}',
+    exampleExpected: <mark>{'{Aino, Olli}'}</mark>,
+  },
 }
 
 function Results({ result, labels, onGoToLine }) {
@@ -37,11 +59,15 @@ function Results({ result, labels, onGoToLine }) {
     total,
   })
   return (
-    <div className="playlist-result" data-result={kind}>
-      <div className="playlist-result-status">
+    <div className="browser-java-result" data-result={kind}>
+      <div className="browser-java-result-status">
         <p role="status">{message}</p>
         {kind === 'compile' && line && (
-          <button type="button" className="playlist-go-to-line" onClick={() => onGoToLine(line)}>
+          <button
+            type="button"
+            className="browser-java-go-to-line"
+            onClick={() => onGoToLine(line)}
+          >
             {formatMessage(labels.goToLine, { line })}
           </button>
         )}
@@ -89,10 +115,27 @@ function Results({ result, labels, onGoToLine }) {
   )
 }
 
-export default function PlaylistPauseExercise() {
+export default function BrowserJavaExercise({ exercise }) {
   const { language } = useLanguage()
-  const labels = playlistPauseTranslations[language]
-  const [method, setMethod] = useState(readDraft)
+  const {
+    filename,
+    template,
+    starter,
+    download,
+    draftKey,
+    translations,
+    exampleInput,
+    exampleExpected,
+    hintExample,
+  } = exercises[exercise]
+  const labels = { ...browserJavaTranslations[language], ...translations[language] }
+  const [method, setMethod] = useState(() => {
+    try {
+      return localStorage.getItem(draftKey) ?? starter
+    } catch {
+      return starter
+    }
+  })
   const [result, setResult] = useState({ kind: 'idle' })
   const [editorOptions] = useState(() => new Compartment())
   const editorHost = useRef(null)
@@ -161,16 +204,16 @@ export default function PlaylistPauseExercise() {
     } catch {
       // The editor can still run when browser storage is disabled.
     }
-  }, [method])
+  }, [draftKey, method])
 
   useEffect(() => () => cancel.current?.(), [])
 
   function run() {
     if (cancel.current) return
-    const { source, lineOffset } = playlistProgram(template, method)
+    const { source, lineOffset } = exerciseProgram(template, method)
     let worker
     try {
-      worker = new Worker(new URL('../workers/playlistJava.js', import.meta.url))
+      worker = new Worker(new URL('../workers/exerciseJava.js', import.meta.url))
     } catch {
       setResult({ kind: 'unavailable' })
       return
@@ -201,14 +244,14 @@ export default function PlaylistPauseExercise() {
         return
       }
       const { exit, report, output } = data
-      const checked = (exit === 0 && readPlaylistReport(report)) ||
-        readPlaylistCompilerError(output, lineOffset, method) || { kind: 'incomplete' }
+      const checked = (exit === 0 && readExerciseReport(report)) ||
+        readExerciseCompilerError(output, filename, lineOffset, method) || { kind: 'incomplete' }
       finish({ ...checked, output })
     }
     worker.onerror = event => finish({ kind: 'unavailable', output: event.message })
     timer = setTimeout(() => finish({ kind: 'loadTimeout' }), 60000)
     setResult({ kind: 'loading' })
-    worker.postMessage({ filename: playlistFilename, source })
+    worker.postMessage({ filename, source })
   }
 
   function stop() {
@@ -230,61 +273,63 @@ export default function PlaylistPauseExercise() {
   }
 
   return (
-    <section className="lab-shell playlist-pause" aria-labelledby="playlist-pause-title">
-      <div className="playlist-brief">
-        <h2 id="playlist-pause-title">{labels.title}</h2>
+    <section
+      className="lab-shell browser-java-exercise"
+      aria-labelledby="browser-java-title"
+      data-exercise={exercise}
+    >
+      <div className="browser-java-brief">
+        <h2 id="browser-java-title">{labels.title}</h2>
         <p>{labels.task}</p>
-        <dl className="playlist-example">
+        <dl className="browser-java-example">
           <div>
             <dt>{labels.input}</dt>
             <dd>
-              <code>[jazz, rock, rock, pop]</code>
+              <code>{exampleInput}</code>
             </dd>
           </div>
           <div>
             <dt>{labels.expected}</dt>
             <dd>
-              <code>
-                [jazz, rock, <mark>pause</mark>, rock, pop]
-              </code>
+              <code>{exampleExpected}</code>
             </dd>
           </div>
         </dl>
-        <details className="playlist-hint">
+        <details className="browser-java-hint">
           <summary>{labels.hint}</summary>
           <p>{labels.clue}</p>
-          <code>jazz rock rock | pop</code>
+          {hintExample && <code>{hintExample}</code>}
         </details>
-        <a className="playlist-download" href={download} download={playlistFilename}>
+        <a className="browser-java-download" href={download} download={filename}>
           <span aria-hidden="true">↓</span> {labels.download}
         </a>
       </div>
-      <div className="playlist-workspace">
-        <div className="playlist-toolbar">
-          <div className="playlist-file">
+      <div className="browser-java-workspace">
+        <div className="browser-java-toolbar">
+          <div className="browser-java-file">
             <span aria-hidden="true">{'⟨/⟩'}</span>
-            <code>{playlistFilename}</code>
+            <code title={filename}>{filename}</code>
           </div>
-          <div className="playlist-actions">
+          <div className="browser-java-actions">
             <button
               type="button"
-              className="playlist-reset"
+              className="browser-java-reset"
               onClick={reset}
               disabled={busy || method === starter}
               aria-label={labels.reset}
               title={labels.reset}
             >
               <span aria-hidden="true">↺</span>
-              <span className="playlist-reset-text">{labels.reset}</span>
+              <span className="browser-java-reset-text">{labels.reset}</span>
             </button>
-            <button type="button" className="playlist-run" onClick={busy ? stop : run}>
+            <button type="button" className="browser-java-run" onClick={busy ? stop : run}>
               <span aria-hidden="true">{busy ? '■' : '▶'}</span>
               {busy ? labels.stop : labels.run}
             </button>
           </div>
         </div>
         <div
-          className="playlist-editor"
+          className="browser-java-editor"
           ref={editorHost}
           onKeyDown={event => {
             if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
@@ -293,9 +338,9 @@ export default function PlaylistPauseExercise() {
             }
           }}
         />
-        <section className="playlist-console" aria-labelledby="playlist-console-title">
-          <div className="playlist-console-title">
-            <h3 id="playlist-console-title">
+        <section className="browser-java-console" aria-labelledby="browser-java-console-title">
+          <div className="browser-java-console-title">
+            <h3 id="browser-java-console-title">
               <span aria-hidden="true">{'>_'}</span>
               {labels.results}
             </h3>
@@ -303,7 +348,7 @@ export default function PlaylistPauseExercise() {
           </div>
           <Results result={result} labels={labels} onGoToLine={goToLine} />
         </section>
-        <small className="playlist-credit">
+        <small className="browser-java-credit">
           Built with <a href="https://cheerpj.com/">CheerpJ</a>
         </small>
       </div>
