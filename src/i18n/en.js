@@ -14,6 +14,7 @@ const base = {
   examples: {
     ...recursionTranslations.en.examples,
     listIterator: listIteratorTranslations.en.example,
+    ...listIteratorTranslations.en.examples,
   },
   heap: heapTranslations.en,
   complexityQuiz: complexityQuizTranslations.en,

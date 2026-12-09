@@ -2,6 +2,35 @@
   margin: 0 0 16px;
 }
 
+.list-iterator-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.list-iterator-scenarios button {
+  min-height: 40px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.list-iterator-scenarios button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.list-iterator-scenarios button:hover,
+.list-iterator-scenarios button:focus-visible {
+  border-color: var(--accent);
+}
+
 .list-iterator-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -91,6 +120,13 @@
   font-size: 0.75rem;
 }
 
+.list-iterator-empty {
+  position: absolute;
+  top: 45px;
+  left: 16px;
+  color: var(--muted);
+}
+
 .list-iterator-cursor {
   position: absolute;
   top: 0;
@@ -138,6 +174,10 @@
   border-radius: 8px;
 }
 
+.list-iterator-position[data-forward] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .list-iterator-position dt {
   color: var(--muted);
   font-size: 0.75rem;
@@ -147,12 +187,25 @@
 .list-iterator-position dd {
   margin: 3px 0 0;
   font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.list-iterator-position dd[data-error] {
+  color: var(--warn);
+  font-size: 0.8rem;
 }
 
 .list-iterator-status {
   min-height: 3.4em;
   margin: 10px 0;
   line-height: 1.55;
+}
+
+.list-iterator-target {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .list-iterator-directions {
@@ -183,13 +236,14 @@
 }
 
 .list-iterator-source h3,
-.list-iterator-shortcut h3 {
+.list-iterator-reference h3 {
   margin: 0 0 8px;
   font-size: 1rem;
 }
 
 .list-iterator-source .recursion-code {
   font-size: 0.82rem;
+  max-height: 340px;
 }
 
 .list-iterator-source .recursion-code-line {
@@ -204,21 +258,48 @@
   white-space: nowrap;
 }
 
-.list-iterator-shortcut {
+.list-iterator-reference {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
-.list-iterator-shortcut p {
-  margin: 0;
+.list-iterator-reference p {
+  margin: 0 0 8px;
   line-height: 1.55;
 }
 
-.list-iterator-shortcut pre {
+.list-iterator-reference pre {
   margin: 9px 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.list-iterator-reference summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.list-iterator-reference summary + p {
+  margin-top: 8px;
+}
+
+.list-iterator-representations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.list-iterator-representations > div {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.list-iterator-representations h4 {
+  margin: 0;
 }
 
 @media (max-width: 1100px) {
@@ -228,20 +309,49 @@
 }
 
 @media (max-width: 480px) {
+  .list-iterator-scenarios {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .list-iterator-scenarios button {
+    grid-column: span 2;
+    padding-inline: 5px;
+    font-size: 0.85rem;
+  }
+
+  .list-iterator-scenarios button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+
   .list-iterator-position {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .list-iterator-position > div:last-child {
+  .list-iterator-position:not([data-forward]) > div:last-child {
     display: flex;
     grid-column: 1 / -1;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     padding-inline: 10px;
   }
 
   .list-iterator-position > div:last-child dd {
     margin: 0;
+  }
+
+  .list-iterator-position:not([data-forward]) > div:last-child:has(dd[data-error]) {
+    display: block;
+    text-align: left;
+  }
+
+  .list-iterator-source .recursion-code {
+    max-height: 240px;
+  }
+
+  .list-iterator-representations {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

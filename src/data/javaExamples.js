@@ -34,6 +34,39 @@ export const javaExamples = [
     output: '[c, c, c]\n[a, b, c, d]',
   },
   {
+    id: 'iteratorWalk',
+    className: 'IteratorWalkExample',
+    topics: ['list-iterator'],
+    output: '[true, true, false]\n[A, B, C]\nABC',
+  },
+  {
+    id: 'iteratorRemove',
+    className: 'IteratorRemoveExample',
+    topics: ['list-iterator'],
+    output: '[A, C]',
+  },
+  {
+    id: 'iteratorNavigation',
+    className: 'ListIteratorNavigationExample',
+    topics: ['list-iterator'],
+    output: '[B, B, A]\n[true, true, false, false, false, false]\n[-1, 0]',
+  },
+  {
+    id: 'iteratorEdit',
+    className: 'ListIteratorEditExample',
+    topics: ['list-iterator'],
+    output: '[B, B, D]\n[A, B, C]\n[1, 2]',
+  },
+  {
+    id: 'iteratorErrors',
+    className: 'IteratorErrorsExample',
+    topics: ['list-iterator'],
+    output:
+      '[IllegalStateException, IllegalStateException, NoSuchElementException, A, NoSuchElementException]\n' +
+      '[IllegalStateException, IllegalStateException, IllegalStateException, IllegalStateException, UnsupportedOperationException]\n' +
+      '[false, ConcurrentModificationException]',
+  },
+  {
     id: 'setOperations',
     className: 'SetOperationsExample',
     topics: ['sets-maps', 'sets'],

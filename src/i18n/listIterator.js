@@ -1,10 +1,13 @@
+import { iteratorScenarioTranslations } from './iteratorScenarios.js'
+
 export const listIteratorTranslations = {
   ru: {
-    topic: ['ListIterator', 'Курсор, обход и вставка в список'],
+    ...iteratorScenarioTranslations.ru,
+    topic: ['Iterator и ListIterator', 'Курсор, обход и изменение списка'],
     page: {
-      title: 'Как работает ListIterator',
+      title: 'Iterator и ListIterator',
       intro:
-        'Найди «c» с помощью next() и вставь «b» перед ним. Курсор стоит в промежутке между элементами или у края списка.',
+        'Проследи, как Iterator читает элементы вперёд и как ListIterator движется в обе стороны и меняет список. Стрелка показывает позицию курсора между элементами.',
       cards: [],
     },
     title: 'Вставляем «b» в список',
@@ -33,7 +36,7 @@ export const listIteratorTranslations = {
       'В анимации мы нашли «c» и вызвали previous(), чтобы поставить курсор перед ним (a | c d). Возьмём исходный список [a, c, d] заново. Индексы начинаются с нуля, поэтому у «c» индекс 1. Вызов listIterator(1) сразу ставит курсор в тот же промежуток.',
     shortcutResult:
       'Теперь add("b") вставляет «b» между «a» и «c». Получается тот же список [a, b, c, d], и курсор снова перед «c» (a b | c d).',
-    link: 'Посмотреть вставку через ListIterator',
+    link: 'Разобрать Iterator и ListIterator',
     example: [
       'Вставка в позиции курсора',
       'Цикл находит c. Вызов previous() возвращает курсор перед c, и add("b") вставляет b. После вставки next() снова читает c.',
@@ -41,11 +44,12 @@ export const listIteratorTranslations = {
     ],
   },
   en: {
-    topic: ['ListIterator', 'Cursor, traversal and insertion'],
+    ...iteratorScenarioTranslations.en,
+    topic: ['Iterator and ListIterator', 'Cursor, traversal and editing'],
     page: {
-      title: 'How ListIterator works',
+      title: 'Iterator and ListIterator',
       intro:
-        'Find “c” with next() and insert “b” before it. The cursor sits between elements or at either end of the list.',
+        'Follow Iterator as it reads forwards and ListIterator as it moves in both directions and edits the list. The arrow shows the cursor’s position between elements.',
       cards: [],
     },
     title: 'Insert “b” into the list',
@@ -74,7 +78,7 @@ export const listIteratorTranslations = {
       'In the animation, we found “c” and called previous() to put the cursor before it (a | c d). Start again with the original list [a, c, d]. Indices start at zero, so “c” is at index 1. Calling listIterator(1) puts the cursor straight into the same gap.',
     shortcutResult:
       'Now add("b") inserts “b” between “a” and “c”. The result is the same list [a, b, c, d], with the cursor before “c” again (a b | c d).',
-    link: 'Explore insertion with ListIterator',
+    link: 'Explore Iterator and ListIterator',
     example: [
       'Insert at the cursor',
       'The loop finds c. Calling previous() puts the cursor before c, and add("b") inserts b. The next() after insertion reads c again.',
@@ -82,11 +86,12 @@ export const listIteratorTranslations = {
     ],
   },
   fi: {
-    topic: ['ListIterator', 'Kohdistin, läpikäynti ja lisäys'],
+    ...iteratorScenarioTranslations.fi,
+    topic: ['Iterator ja ListIterator', 'Kohdistin, läpikäynti ja muokkaus'],
     page: {
-      title: 'Näin ListIterator toimii',
+      title: 'Iterator ja ListIterator',
       intro:
-        'Etsi ”c” next()-kutsuilla ja lisää ”b” sen eteen. Kohdistin on alkioiden välissä tai listan jommassakummassa päässä.',
+        'Seuraa Iteratorin läpikäyntiä eteenpäin sekä ListIteratorin liikettä molempiin suuntiin ja listan muokkausta. Nuoli näyttää kohdistimen paikan alkioiden välissä.',
       cards: [],
     },
     title: 'Lisää ”b” listaan',
@@ -116,7 +121,7 @@ export const listIteratorTranslations = {
       'Animaatiossa etsimme alkion ”c” ja siirsimme kohdistimen sen eteen previous()-kutsulla (a | c d). Aloitetaan uudelleen alkuperäisestä listasta [a, c, d]. Indeksit alkavat nollasta, joten alkion ”c” indeksi on 1. Kutsu listIterator(1) asettaa kohdistimen suoraan samaan väliin.',
     shortcutResult:
       'Nyt add("b") lisää alkion ”b” alkioiden ”a” ja ”c” väliin. Tuloksena on sama lista [a, b, c, d], ja kohdistin on jälleen alkion ”c” edessä (a b | c d).',
-    link: 'Katso lisäys ListIteratorilla',
+    link: 'Tutustu Iteratoriin ja ListIteratoriin',
     example: [
       'Lisäys kohdistimen kohdalle',
       'Silmukka löytää alkion c. previous() siirtää kohdistimen sen eteen, ja add("b") lisää alkion b. Lisäyksen jälkeinen next() lukee alkion c uudelleen.',

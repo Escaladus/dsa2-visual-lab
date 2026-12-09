@@ -2,7 +2,7 @@
 
 Source: **Data Structures and Algorithms II**, Simo Juvaste, University of Eastern Finland, autumn 2025, 89 pages. The author's name is verified from the supplied handout's title page and displayed beside its filename on the site. Page numbers below refer to PDF pages, which match the printed page numbers. The handout is used as a teaching source; its PDF is not included in the published site files.
 
-The project now has 24 topics and 32 standalone Java files. Explanations are available in Russian, Finnish and English. The Java code is shared across languages: download a file and run `java ClassName.java` with JDK 11 or newer, without the course TRA library.
+The project now has 24 topics and 37 standalone Java files. Explanations are available in Russian, Finnish and English. The Java code is shared across languages: download a file and run `java ClassName.java` with JDK 11 or newer, without the course TRA library.
 
 DFS also has a separate trial exercise using the user-supplied `traj.jar`: students implement a recursive count of reachable vertices. The kit works with JDK 11 or newer, compiles solutions with --release 11 and is separate from the standalone examples: Solution.java is an unfinished template, while Check.java and GraphChecks.java provide local checking. All files and instructions in the three languages are included in the downloadable ZIP.
 
@@ -13,7 +13,7 @@ The selected-call inspector extends the recursion and DFS material with a single
 
 **Designing algorithms** is supplementary material in Fundamentals. The lesson brings together concepts from recursion, complexity and graph traversal. A directed BFS case introduces contracts, counterexamples, hand tracing and FIFO reasoning. A recursive DFS example and an independent planning exercise apply the same process to other goals.
 
-**ListIterator** is supplementary material in Linear structures. Six animated steps show the cursor finding `c`, moving back before it with `previous()`, inserting `b` and reading `c` again. The highlighted Java statements come from the downloadable `ListIteratorExample.java`. Tests compare every animation step with Java execution.
+**Iterator and ListIterator** is supplementary Java API material in Linear structures. Five scenarios animate insertion, forward traversal, bidirectional movement, editing and invalid calls. Separate identities distinguish equal elements when `remove()` or `set()` acts on the last returned element. The lesson also compares array indices with links between list nodes and connects independent iterators to sorted union and recursive DFS. Six runnable downloads cover these operations, including conditional removal and direct list modification. Tests compare animation frames with actual Java results and available cursor indices.
 
 The **A pause between repeats** exercise applies the same cursor movement to the first pair of equal adjacent tracks. Its six checks cover placement, a run of three equal tracks, non-adjacent repeats, a pair at the end, a single track and an empty playlist. **Run** compiles and executes the submitted Java locally in a Web Worker. The same exercise is downloadable with a JDK 11+ checker.
 
@@ -72,7 +72,7 @@ The migration of graphs and trees to TRA as the primary model is documented sepa
 
 ## Verification
 
-`npm test` checks that the three translations have matching structures and that topics align with sources and examples. It compiles 32 files with `javac --release 11 -Xlint:all` and compares actual output with the site. Recursive DFS is additionally compared between Java and the visualisation for every starting vertex and both scopes on three teaching graphs, including empty input. If no JDK is available, Java checks are explicitly skipped; the site build requires only Node/npm.
+`npm test` checks that the three translations have matching structures and that topics align with sources and examples. It compiles 37 files with `javac --release 11 -Xlint:all` and compares actual output with the site. Recursive DFS is additionally compared between Java and the visualisation for every starting vertex and both scopes on three teaching graphs, including empty input. If no JDK is available, Java checks are explicitly skipped; the site build requires only Node/npm.
 
 Additional checks cover empty inputs, duplicates, unreachable vertices, negative weights/cycles, negative spanning-tree weights, disconnected graphs, the DFS root, reassignment in matching and reverse residual edges. For small random inputs, Dijkstra and Floyd are compared, both MST implementations are checked against exhaustive tree enumeration, articulation points/bridges against vertex/edge removal, matching against enumeration, flow against minimum cut, string search against a reference, and approximate matching against substring enumeration.
 

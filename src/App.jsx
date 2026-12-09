@@ -123,7 +123,7 @@ function Lesson({ topic, onOpen, exercise }) {
       {id === 'complexity' && <ComplexityLab />}
       {id === 'list-iterator' && (
         <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
-          <ListIteratorLesson />
+          <ListIteratorLesson onOpen={onOpen} />
           <PlaylistPauseExercise />
         </Suspense>
       )}
