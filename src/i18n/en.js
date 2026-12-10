@@ -166,9 +166,9 @@ const base = {
       ],
     },
     trees: {
-      title: 'Preorder, inorder and postorder',
+      title: 'Trees — structure, search and traversal',
       intro:
-        'Read and traverse a binary tree using TRA BTree and BTreeNode. PRE, IN and POST differ in when they process the current node.',
+        'Explore tree families and node links, follow BST operations, then study PRE, IN and POST on a TRA binary tree.',
       cards: [
         ['PRE', 'Root → Left → Right. Process the node immediately on entry.'],
         ['IN', 'Left → Root → Right. For a BST, this produces keys in ascending order.'],

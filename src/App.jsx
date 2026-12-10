@@ -28,6 +28,7 @@ const GraphApplicationsLab = lazy(() => import('./components/GraphApplicationsLa
 const AlgorithmDesignLesson = lazy(() => import('./components/AlgorithmDesignLesson.jsx'))
 const ListIteratorLesson = lazy(() => import('./components/ListIteratorLesson.jsx'))
 const BrowserJavaExercise = lazy(() => import('./components/BrowserJavaExercise.jsx'))
+const TreeFamiliesLesson = lazy(() => import('./components/TreeFamiliesLesson.jsx'))
 
 // Inline code stays text, including Java generics such as List<T>.
 function InlineText({ children }) {
@@ -129,6 +130,9 @@ function Lesson({ topic, onOpen, exercise }) {
       )}
       {id === 'trees' && (
         <>
+          <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
+            <TreeFamiliesLesson onOpen={onOpen} />
+          </Suspense>
           <TreeTraversalLab />
           <Suspense fallback={<p role="status">{text.recursion.enhancements.loading}</p>}>
             <TreeCodingExercise task="size" />

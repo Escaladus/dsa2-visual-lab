@@ -1,0 +1,165 @@
+.tree-families > p,
+.tree-families .lab-shell > p,
+.tree-node-anatomy p,
+.bst-explanation p {
+  line-height: 1.65;
+}
+.tree-family-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.tree-family-catalog details {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.tree-family-catalog summary,
+.bst-comparison summary,
+.bst-source summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.tree-family-catalog p {
+  margin-bottom: 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.tree-families h3 {
+  margin-top: 0;
+}
+.tree-families h4 {
+  margin: 0 0 8px;
+}
+.tree-family-pair,
+.bst-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tree-family-pair > div,
+.bst-explanation {
+  min-width: 0;
+}
+.tree-node-anatomy pre {
+  font-size: 0.8rem;
+}
+.bst-toolbar,
+.bst-operations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.bst-toolbar label {
+  display: grid;
+  gap: 5px;
+  max-width: 100%;
+  color: var(--muted);
+}
+.bst-toolbar select,
+.bst-toolbar input,
+.bst-operations button {
+  padding: 8px 10px;
+  min-height: 40px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+.bst-toolbar input {
+  width: 85px;
+}
+.bst-operations button {
+  cursor: pointer;
+}
+.bst-operations button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.bst-drawing {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+  display: grid;
+  align-items: center;
+  min-height: 180px;
+}
+.tree-family-picture {
+  width: 100%;
+  max-height: 420px;
+  display: block;
+}
+.tree-family-picture line {
+  stroke: var(--exercise-edge);
+  stroke-width: 2;
+}
+.tree-family-picture circle {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.tree-family-picture text {
+  fill: var(--text);
+  font:
+    600 14px ui-monospace,
+    monospace;
+}
+.tree-family-picture .visited circle {
+  stroke: var(--accent);
+}
+.tree-family-picture .current circle {
+  fill: var(--exercise-start);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.tree-family-picture .current text {
+  fill: var(--exercise-node-text);
+}
+.bst-explanation dl {
+  display: flex;
+  gap: 20px;
+}
+.bst-explanation dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.bst-explanation dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+.bst-explanation p[role='status'] {
+  min-height: 5em;
+}
+.bst-comparison,
+.bst-source {
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.bst-comparison .tree-family-pair {
+  margin-top: 14px;
+}
+.bst-source pre {
+  max-height: 350px;
+  overflow: auto;
+}
+@media (max-width: 1050px) {
+  .tree-family-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bst-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .tree-family-catalog,
+  .tree-family-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

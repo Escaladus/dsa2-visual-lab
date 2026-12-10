@@ -164,9 +164,9 @@ const base = {
       ],
     },
     trees: {
-      title: 'Esi-, sisä- ja jälkijärjestys',
+      title: 'Puut — rakenne, haku ja läpikäynti',
       intro:
-        'Binääripuu esitetään TRA-kirjaston BTree- ja BTreeNode-luokilla. PRE, IN ja POST eroavat nykyisen solmun käsittelyhetkessä.',
+        'Tutustu puutyyppeihin ja solmujen viitteisiin, seuraa BST-operaatioita ja tutki sitten TRA-binääripuun PRE-, IN- ja POST-läpikäyntejä.',
       cards: [
         ['PRE', 'Juuri → Vasen alipuu → Oikea alipuu. Käsittele solmu heti saapuessasi.'],
         [
