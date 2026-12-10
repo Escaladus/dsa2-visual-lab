@@ -95,7 +95,8 @@
   max-height: 420px;
   display: block;
 }
-.tree-family-picture line {
+.tree-family-picture .tree-family-edge {
+  fill: none;
   stroke: var(--exercise-edge);
   stroke-width: 2;
 }
@@ -120,6 +121,57 @@
 }
 .tree-family-picture .current text {
   fill: var(--exercise-node-text);
+}
+
+.avl-picture g {
+  transition: transform 450ms ease;
+}
+
+.avl-picture .tree-family-edge {
+  transition: d 450ms ease;
+}
+
+.avl-picture .unbalanced circle {
+  stroke: var(--warn);
+  stroke-width: 3px;
+}
+
+.avl-picture .avl-node-metrics,
+.avl-picture .current .avl-node-metrics {
+  font:
+    10px ui-monospace,
+    monospace;
+  fill: var(--muted);
+}
+
+.avl-drawing {
+  overflow: auto;
+}
+
+.avl-picture {
+  min-width: 320px;
+  min-height: 180px;
+}
+
+.avl-inorder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.avl-inorder code {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avl-picture g,
+  .avl-picture .tree-family-edge {
+    transition: none;
+  }
 }
 .bst-explanation dl {
   display: flex;

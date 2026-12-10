@@ -4,47 +4,9 @@ import { treeFamilyTranslations } from '../i18n/treeFamilies.js'
 import { bstHeight, bstPresets, bstTrace } from '../utils/bstLesson.js'
 import source from '../lessons/TraBstLesson.java?raw'
 import download from '../lessons/TraBstLesson.java?url&no-inline'
+import TreePicture from './TreePicture.jsx'
+import AvlLesson from './AvlLesson.jsx'
 import './treeFamilies.css'
-
-function TreePicture({ tree, active, visited = [], label }) {
-  const nodes = []
-  function position(node, depth) {
-    if (!node) return
-    position(node.left, depth + 1)
-    nodes.push({ ...node, x: 35 + nodes.length * 52, y: 30 + depth * 58 })
-    position(node.right, depth + 1)
-  }
-  position(tree, 0)
-  const byId = new Map(nodes.map(node => [node.id, node]))
-  const width = Math.max(130, nodes.length * 52 + 18)
-  const height = Math.max(100, 62 + Math.max(0, bstHeight(tree)) * 58)
-  return (
-    <svg
-      className="tree-family-picture"
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={label}
-    >
-      {nodes.flatMap(node =>
-        [node.left, node.right].filter(Boolean).map(child => {
-          const to = byId.get(child.id)
-          return <line key={child.id} x1={node.x} y1={node.y} x2={to.x} y2={to.y} />
-        }),
-      )}
-      {nodes.map(node => (
-        <g
-          key={node.id}
-          className={node.id === active ? 'current' : visited.includes(node.id) ? 'visited' : ''}
-        >
-          <circle cx={node.x} cy={node.y} r="18" />
-          <text x={node.x} y={node.y} dy=".35em" textAnchor="middle">
-            {node.key}
-          </text>
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 export default function TreeFamiliesLesson({ onOpen }) {
   const { language, text } = useLanguage()
@@ -271,6 +233,7 @@ export default function TreeFamiliesLesson({ onOpen }) {
           </pre>
         </details>
       </section>
+      <AvlLesson />
       <div className="callout-actions">
         <button type="button" onClick={() => onOpen('heap')}>
           {labels.heapLink}
