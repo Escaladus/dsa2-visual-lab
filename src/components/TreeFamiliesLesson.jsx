@@ -6,6 +6,7 @@ import source from '../lessons/TraBstLesson.java?raw'
 import download from '../lessons/TraBstLesson.java?url&no-inline'
 import TreePicture from './TreePicture.jsx'
 import AvlLesson from './AvlLesson.jsx'
+import RedBlackLesson from './RedBlackLesson.jsx'
 import './treeFamilies.css'
 
 export default function TreeFamiliesLesson({ onOpen }) {
@@ -234,6 +235,7 @@ export default function TreeFamiliesLesson({ onOpen }) {
         </details>
       </section>
       <AvlLesson />
+      <RedBlackLesson />
       <div className="callout-actions">
         <button type="button" onClick={() => onOpen('heap')}>
           {labels.heapLink}

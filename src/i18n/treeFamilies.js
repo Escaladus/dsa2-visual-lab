@@ -51,7 +51,7 @@ export const treeFamilyTranslations = {
     terms:
       'У дерева R с листьями X, Y, Z размер 4 и высота 1 ребро. Глубина R равна 0, глубина X равна 1. Поддерево начинается с выбранного узла и включает всех его потомков. У пустого дерева высота −1, у листа — 0.',
     shapes:
-      'Строгое бинарное дерево имеет 0 или 2 ребёнка у каждого узла. В совершенном дереве все листья на одной глубине и внутренние узлы имеют двух детей. Почти полное дерево заполняет последний уровень слева направо. Вырожденное дерево образует цепочку.',
+      'Строгое бинарное дерево имеет 0 или 2 ребёнка у каждого узла. В совершенном дереве все листья на одной глубине и внутренние узлы имеют двух детей. В почти полном дереве все уровни, кроме последнего, заполнены полностью, а последний заполняется слева направо без пропусков. Вырожденное дерево образует цепочку.',
     bstTitle: 'BST — выбери одну ветку',
     rule: 'Для каждого узла всё левое поддерево содержит меньшие ключи, всё правое — большие. При вставке существующего ключа дерево остаётся прежним.',
     preset: 'Исходное дерево',
@@ -89,6 +89,7 @@ export const treeFamilyTranslations = {
       removedSuccessor:
         'Прежний узел преемника удалён, его правый ребёнок занял его место. Правило BST восстановлено.',
       removed: 'Удалён лист. Соответствующая ссылка родителя теперь null.',
+      emptied: 'Удалён последний узел. Корень теперь null, дерево пусто.',
       promoted: 'На место удаляемого узла поставлен его единственный ребёнок.',
     },
     deletion:
@@ -159,7 +160,7 @@ export const treeFamilyTranslations = {
     terms:
       'R with leaves X, Y and Z has size 4 and height 1 edge. R has depth 0 and X has depth 1. A subtree includes its root and all descendants. Empty-tree height is −1 and leaf height is 0.',
     shapes:
-      'A full binary tree has 0 or 2 children per node. A perfect tree has leaves at the same depth and two children at every internal node. A complete tree fills its last level from left to right. A degenerate tree forms a chain.',
+      'A full binary tree has 0 or 2 children per node. A perfect tree has leaves at the same depth and two children at every internal node. In a complete tree, every level except the last is full, and the last fills from left to right without gaps. A degenerate tree forms a chain.',
     bstTitle: 'BST — follow one branch',
     rule: 'At every node, all keys in its left subtree are smaller and all keys in its right subtree are larger. Inserting an existing key preserves the tree.',
     preset: 'Initial tree',
@@ -198,6 +199,7 @@ export const treeFamilyTranslations = {
       removedSuccessor:
         'Remove the original successor node and let its right child take its place. The BST rule is restored.',
       removed: 'Remove the leaf. Its parent link is now null.',
+      emptied: 'Remove the last node. The root is now null and the tree is empty.',
       promoted: 'The only child takes the place of the deleted node.',
     },
     deletion:
@@ -268,7 +270,7 @@ export const treeFamilyTranslations = {
     terms:
       'R sekä lehdet X, Y ja Z muodostavat neljän solmun puun, jonka korkeus on 1 kaari. R:n syvyys on 0 ja X:n syvyys 1. Alipuu sisältää juurensa ja kaikki jälkeläiset. Tyhjän puun korkeus on −1 ja lehden 0.',
     shapes:
-      'Täydessä binääripuussa jokaisella solmulla on 0 tai 2 lasta. Täydellisessä puussa lehdet ovat samalla syvyydellä ja sisäsolmuilla on kaksi lasta. Lähes täydellisen puun viimeinen taso täyttyy vasemmalta oikealle. Vinoutunut puu voi muodostaa ketjun.',
+      'Täydessä binääripuussa jokaisella solmulla on 0 tai 2 lasta. Täydellisessä puussa lehdet ovat samalla syvyydellä ja sisäsolmuilla on kaksi lasta. Lähes täydellisessä puussa kaikki tasot viimeistä lukuun ottamatta ovat täynnä, ja viimeinen täyttyy vasemmalta oikealle ilman aukkoja. Vinoutunut puu voi muodostaa ketjun.',
     bstTitle: 'BST — seuraa yhtä haaraa',
     rule: 'Jokaisen solmun vasemman alipuun avaimet ovat pienempiä ja oikean suurempia. Olemassa olevan avaimen lisäys säilyttää puun ennallaan.',
     preset: 'Alkupuu',
@@ -305,6 +307,7 @@ export const treeFamilyTranslations = {
       removedSuccessor:
         'Poista alkuperäinen seuraajasolmu. Sen oikea lapsi tulee tilalle. BST-sääntö on palautettu.',
       removed: 'Poista lehti. Vanhemman viite on nyt null.',
+      emptied: 'Poista viimeinen solmu. Juuri on nyt null ja puu on tyhjä.',
       promoted: 'Poistettavan solmun ainoa lapsi tulee sen paikalle.',
     },
     deletion:

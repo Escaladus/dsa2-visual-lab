@@ -26,6 +26,16 @@ test('BST scenarios distinguish leaf, one-child and two-child deletion and expos
   assert.equal(bstShape(duplicate[0].tree), bstShape(duplicate.at(-1).tree))
 })
 
+test('Deleting the last BST node describes the empty root rather than a nonexistent parent', () => {
+  const steps = bstTrace([4], 'delete', 4)
+  assert.equal(steps.at(-1).event, 'emptied')
+  assert.equal(steps.at(-1).tree, null)
+  assert.equal(steps[0].tree.key, 4, 'Earlier animation frames remain unchanged')
+  assert.equal(bstTrace([4, 2], 'delete', 4).at(-1).event, 'promoted')
+  assert.equal(bstTrace([], 'delete', 4).at(-1).event, 'missing')
+  for (const labels of Object.values(treeFamilyTranslations)) assert.ok(labels.events.emptied)
+})
+
 test(
   'BST model matches Java 11 TRA operations and child-parent links',
   {

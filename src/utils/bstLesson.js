@@ -118,7 +118,7 @@ export function bstTrace(values, operation, key) {
     const replacement = node.left ?? node.right
     if (!parent) root = replacement
     else parent[side] = replacement
-    record(replacement ? 'promoted' : 'removed', replacement)
+    record(replacement ? 'promoted' : parent ? 'removed' : 'emptied', replacement)
   }
   return steps
 }

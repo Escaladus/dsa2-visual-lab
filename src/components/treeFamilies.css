@@ -167,9 +167,95 @@
   overflow-wrap: anywhere;
 }
 
+.rb-lesson .bst-explanation dl {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rb-nil-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rb-drawing {
+  min-width: 0;
+  overflow: auto;
+}
+
+.rb-drawing .rb-picture {
+  min-width: 300px;
+}
+
+.rb-picture > g,
+.rb-picture .tree-family-edge {
+  transition:
+    transform 450ms ease,
+    d 450ms ease;
+}
+
+.rb-picture [data-colour='red'] > circle {
+  fill: #a3263d;
+  stroke: #e88799;
+}
+
+.rb-picture [data-colour='black'] > circle {
+  fill: #192330;
+  stroke: #8394aa;
+}
+
+.rb-picture [data-colour] > text,
+.rb-picture .rb-nil text {
+  fill: #fff;
+}
+
+.rb-picture [data-colour].current > circle {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+.rb-nil rect {
+  fill: #192330;
+  stroke: #8394aa;
+}
+
+.rb-picture .rb-nil text {
+  font:
+    8px ui-monospace,
+    monospace;
+}
+
+.rb-picture .rb-deficit > circle,
+.rb-picture .rb-deficit rect {
+  stroke: var(--warn);
+  stroke-width: 4px;
+  stroke-dasharray: 4 2;
+}
+
+.rb-deficit-note {
+  padding: 8px;
+  border: 1px dashed var(--warn);
+  border-radius: 6px;
+}
+
+.rb-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 700px) {
+  .rb-comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .avl-picture g,
-  .avl-picture .tree-family-edge {
+  .avl-picture .tree-family-edge,
+  .rb-picture > g,
+  .rb-picture .tree-family-edge {
     transition: none;
   }
 }
