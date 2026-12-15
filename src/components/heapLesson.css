@@ -1,0 +1,297 @@
+.heap-mode-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.heap-mode-picker button,
+.heap-neighbours button,
+.heap-practice > button {
+  border: 1px solid light-dark(#bfcfc8, #425875);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: light-dark(#f4f9f6, #152238);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.heap-mode-picker button[aria-pressed='true'] {
+  background: light-dark(#dceee5, #1d493f);
+  border-color: light-dark(#5c9680, #69b49c);
+  font-weight: 700;
+}
+.heap-mode-picker + .heap-hint {
+  margin-top: 8px;
+}
+.heap-concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.heap-concepts section,
+.heap-method,
+.heap-practice {
+  min-width: 0;
+  padding: 16px;
+  background: light-dark(#f2f7f3, #111e30);
+  border: 1px solid light-dark(#d0dfd6, #2b3d58);
+  border-radius: 13px;
+}
+.heap-concepts h3,
+.heap-method h4,
+.heap-practice h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.heap-concepts p,
+.heap-lesson p,
+.heap-lesson li,
+.heap-java p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.heap-concepts p {
+  margin: 0;
+  color: var(--muted);
+}
+.heap-lab .heap-node {
+  cursor: pointer;
+  outline: none;
+}
+.heap-lab .heap-node.inspected circle {
+  stroke: light-dark(#316b9c, #8fbfff);
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+.heap-lab .heap-node:focus-visible circle {
+  stroke: light-dark(#316b9c, #b0d1ff);
+  stroke-width: 4;
+}
+.heap-lab .heap-tree-index {
+  fill: light-dark(#4e655a, #a5b6d0);
+}
+.heap-array-cell.inspected {
+  outline: 2px dashed light-dark(#316b9c, #8fbfff);
+  outline-offset: 2px;
+}
+.heap-lab .heap-array-select {
+  display: block;
+  width: 100%;
+  min-width: 42px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+}
+.heap-array-select:focus-visible {
+  outline: 3px solid light-dark(#316b9c, #8fbfff);
+  outline-offset: -3px;
+}
+.heap-index-inspector {
+  border-top: 1px solid light-dark(#d0dfd6, #2b3d58);
+  margin-top: 16px;
+  padding-top: 4px;
+}
+.heap-index-inspector > p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.heap-index-inspector > p code {
+  display: inline-block;
+  font-weight: 700;
+}
+.heap-neighbours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.heap-neighbours button {
+  min-width: 0;
+  padding: 9px;
+  text-align: left;
+}
+.heap-neighbours span,
+.heap-neighbours code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.heap-neighbours span {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.heap-neighbours button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.heap-work {
+  padding: 14px 0 4px;
+}
+.heap-work dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  margin: 0;
+}
+.heap-work dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.heap-work dd {
+  margin: 3px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.heap-work .heap-hint {
+  margin-top: 8px;
+}
+.heap-count-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.heap-count-note summary {
+  cursor: pointer;
+}
+.heap-lesson {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+}
+.heap-lesson > section > h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+.heap-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.heap-method ol {
+  margin: 12px 0 0;
+  padding-left: 21px;
+}
+.heap-method li + li {
+  margin-top: 9px;
+}
+.heap-lesson-details {
+  min-width: 0;
+  border: 1px solid light-dark(#cbdcd2, #34445d);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+.heap-lesson-details > summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.heap-java {
+  margin-top: 22px;
+}
+.heap-java .recursion-code {
+  max-height: 350px;
+  margin: 15px 0;
+}
+.heap-comparison .tree-family-picture {
+  height: 190px;
+  max-height: 190px;
+}
+.heap-inorder {
+  display: block;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.heap-comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 580px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.heap-comparison th,
+.heap-comparison td {
+  padding: 12px;
+  border-bottom: 1px solid light-dark(#cbdcd2, #34445d);
+  vertical-align: top;
+  text-align: left;
+}
+.heap-comparison th {
+  font-weight: 700;
+}
+.heap-practice {
+  border-left: 3px solid light-dark(#5c9680, #69b49c);
+}
+.heap-practice details {
+  margin-top: 16px;
+}
+.heap-practice summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.heap-catalog h4 {
+  margin-bottom: 5px;
+}
+@media (max-width: 1050px) {
+  .heap-concepts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .heap-work dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .heap-work dt {
+    font-size: 11px;
+  }
+  .heap-lab > .playback {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .heap-lab > .playback button {
+    grid-column: span 2;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .heap-lab > .playback button:nth-child(4),
+  .heap-lab > .playback button:nth-child(5) {
+    grid-column: span 3;
+  }
+  .heap-lab .heap-operation-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .heap-controls .heap-operation-buttons button {
+    min-width: 0;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .heap-methods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heap-neighbours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heap-mode-picker button {
+    flex: 1;
+  }
+  .heap-lesson-details {
+    padding: 12px;
+  }
+}
