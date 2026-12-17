@@ -55,6 +55,8 @@
 }
 .bst-toolbar label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 5px;
   max-width: 100%;
   color: var(--muted);
@@ -69,6 +71,9 @@
   border-radius: 8px;
   background: var(--panel-2);
   color: var(--text);
+}
+.bst-toolbar select {
+  min-width: 0;
 }
 .bst-toolbar input {
   width: 85px;

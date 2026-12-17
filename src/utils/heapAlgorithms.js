@@ -3,6 +3,7 @@ export const heapExamples = { min: heapExample, max: [9, 7, 6, 5, 2, 3] }
 export const heapLimit = 15
 export const heapValueMin = -99
 export const heapValueMax = 999
+export const heapDefaultOfferValue = mode => (mode === 'max' ? 10 : 1)
 
 export function validHeapValue(value) {
   return Number.isInteger(value) && value >= heapValueMin && value <= heapValueMax
@@ -200,6 +201,26 @@ export function createHeapState(values, mode = 'min') {
     removedBefore: [],
     playing: false,
     cancellable: false,
+    started: false,
+  }
+}
+
+/** Prepare a runnable example without applying its insertion to the underlying heap. */
+export function createHeapLabState(values, mode = 'min') {
+  return prepareOffer(createHeapState(values, mode), heapDefaultOfferValue(mode))
+}
+
+function prepareOffer(state, value) {
+  const nodes = state.frames[0].nodes
+  if (nodes.length >= heapLimit) return state
+  return {
+    ...state,
+    frames: createHeapOperation(nodes, 'offer', { id: state.nextId, value }, state.mode),
+    nextId: state.nextId + 1,
+    index: 0,
+    playing: false,
+    started: false,
+    cancellable: false,
   }
 }
 
@@ -212,16 +233,22 @@ export function pollHistory(state) {
 
 export function heapLabReducer(state, action) {
   if (action.type === 'MODE') {
-    return action.mode === state.mode ? state : createHeapState(undefined, action.mode)
+    return action.mode === state.mode ? state : createHeapLabState(undefined, action.mode)
   }
   if (action.type === 'RESET') {
-    return createHeapState(undefined, state.mode)
+    return createHeapLabState(undefined, state.mode)
   }
   if (action.type === 'EMPTY') {
-    return createHeapState([], state.mode)
+    return createHeapLabState([], state.mode)
   }
   if (action.type === 'DUPLICATES') {
-    return createHeapState(state.mode === 'min' ? [2, 5, 5] : [5, 5, 2], state.mode)
+    return createHeapLabState(state.mode === 'min' ? [2, 5, 5] : [5, 5, 2], state.mode)
+  }
+  if (action.type === 'EDIT_OFFER') {
+    if (!state.started && state.frames[0].operation === 'offer' && validHeapValue(action.value)) {
+      return prepareOffer(state, action.value)
+    }
+    return state.playing ? { ...state, playing: false } : state
   }
   const last = state.frames.length - 1
   if (action.type === 'CANCEL') {
@@ -235,31 +262,53 @@ export function heapLabReducer(state, action) {
       index: 0,
       playing: false,
       cancellable: false,
+      started: false,
     }
   }
   if (action.type === 'SEEK') {
     if (!Number.isInteger(action.index)) {
       return state
     }
-    return { ...state, index: Math.max(0, Math.min(last, action.index)), playing: false }
+    const index = Math.max(0, Math.min(last, action.index))
+    return {
+      ...state,
+      index,
+      playing: false,
+      started: state.started || index > 0,
+      cancellable: state.cancellable || (index > 0 && state.frames[0].operation !== 'peek'),
+    }
   }
   if (action.type === 'PLAY') {
     return last === 0
       ? state
-      : { ...state, index: state.index === last ? 0 : state.index, playing: !state.playing }
+      : {
+          ...state,
+          index: state.index === last ? 0 : state.index,
+          playing: !state.playing,
+          started: true,
+          cancellable: state.frames[0].operation !== 'peek',
+        }
   }
   if (action.type === 'NEXT' || action.type === 'PREVIOUS' || action.type === 'TICK') {
     if (action.type === 'TICK' && !state.playing) {
       return state
     }
     const index = Math.max(0, Math.min(last, state.index + (action.type === 'PREVIOUS' ? -1 : 1)))
-    return { ...state, index, playing: action.type === 'TICK' && index < last }
+    return {
+      ...state,
+      index,
+      playing: action.type === 'TICK' && index < last,
+      started: state.started || index > 0,
+      cancellable: state.cancellable || (index > 0 && state.frames[0].operation !== 'peek'),
+    }
   }
   if (!['OFFER', 'PEEK', 'POLL'].includes(action.type)) {
     return state
   }
-  const completed = { ...state, index: last, playing: false }
-  const nodes = state.frames[last].nodes
+  // Merely preparing the default offer must not commit it when another operation is chosen.
+  const baseIndex = state.started ? last : 0
+  const completed = { ...state, index: baseIndex, playing: false }
+  const nodes = state.frames[baseIndex].nodes
   if (action.type === 'OFFER' && (!validHeapValue(action.value) || nodes.length >= heapLimit)) {
     return state
   }
@@ -280,5 +329,6 @@ export function heapLabReducer(state, action) {
     removedBefore: pollHistory(completed),
     playing: false,
     cancellable: action.type !== 'PEEK',
+    started: true,
   }
 }

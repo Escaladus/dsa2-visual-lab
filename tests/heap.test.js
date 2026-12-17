@@ -3,6 +3,9 @@ import test from 'node:test'
 import {
   createHeapOperation,
   createHeapState,
+  createHeapLabState,
+  heapDefaultOfferValue,
+  heapExamples,
   heapExample,
   heapLabReducer as reduce,
   heapLimit,
@@ -15,6 +18,98 @@ import { dictionaries, formatMessage } from '../src/i18n/index.js'
 const values = nodes => nodes.map(node => node.value)
 const sorted = numbers => [...numbers].sort((a, b) => a - b)
 const finish = state => reduce(state, { type: 'SEEK', index: state.frames.length - 1 })
+
+test('A newly opened heap has a runnable offer prepared without inserting its value yet', () => {
+  for (const mode of ['min', 'max']) {
+    const state = createHeapLabState(undefined, mode)
+    assert.equal(state.frames[0].operation, 'offer')
+    assert.equal(state.frames[0].message.values.value, heapDefaultOfferValue(mode))
+    assert.ok(state.frames.length > 1, 'Play and Next have actual steps to run')
+    assert.deepEqual(values(state.frames[0].nodes), heapExamples[mode])
+    assert.equal(state.started, false)
+    assert.equal(state.playing, false)
+    assert.equal(state.cancellable, false)
+    const next = reduce(state, { type: 'NEXT' })
+    assert.equal(next.index, 1)
+    assert.equal(next.started, true)
+    assert.equal(next.frames[next.index].nodes.length, heapExamples[mode].length + 1)
+  }
+})
+
+test('Selecting another operation must not execute a default offer that was only prepared', () => {
+  for (const mode of ['min', 'max']) {
+    for (const type of ['PEEK', 'POLL']) {
+      const state = finish(reduce(createHeapLabState(undefined, mode), { type }))
+      assert.equal(state.frames[state.index].result.value, heapExamples[mode][0])
+      assert.equal(state.frames[0].nodes.length, heapExamples[mode].length)
+      assert.equal(
+        state.frames.at(-1).nodes.length,
+        heapExamples[mode].length - Number(type === 'POLL'),
+      )
+    }
+    const offered = finish(reduce(createHeapLabState(undefined, mode), { type: 'OFFER', value: 4 }))
+    assert.deepEqual(
+      sorted(values(offered.frames.at(-1).nodes)),
+      sorted([...heapExamples[mode], 4]),
+    )
+    const almostFull = createHeapLabState(
+      Array.from({ length: 14 }, (_, i) => (mode === 'min' ? i : 14 - i)),
+      mode,
+    )
+    const polled = finish(reduce(almostFull, { type: 'POLL' }))
+    assert.equal(polled.frames[0].nodes.length, 14)
+    assert.equal(polled.frames.at(-1).nodes.length, 13)
+  }
+})
+
+test('Once playback has started, choosing another action completes the current operation', () => {
+  for (const start of [{ type: 'PLAY' }, { type: 'NEXT' }, { type: 'SEEK', index: 1 }]) {
+    const initial = createHeapLabState()
+    let state = reduce(initial, start)
+    state = reduce(state, { type: 'POLL' })
+    assert.equal(state.frames[0].nodes.length, heapExample.length + 1)
+    state = finish(state)
+    assert.equal(state.frames.at(-1).result.value, 1)
+    assert.deepEqual(sorted(values(state.frames.at(-1).nodes)), sorted(heapExample))
+  }
+})
+
+test('Reset, mode changes, empty and duplicate examples all prepare an honest default offer', () => {
+  for (const mode of ['min', 'max']) {
+    const state = finish(reduce(createHeapLabState(undefined, mode), { type: 'POLL' }))
+    for (const type of ['RESET', 'EMPTY', 'DUPLICATES']) {
+      const next = reduce(state, { type })
+      assert.equal(next.frames[0].operation, 'offer')
+      assert.equal(next.frames[0].message.values.value, heapDefaultOfferValue(mode))
+      assert.ok(next.frames.length > 1)
+      assert.equal(next.started, false)
+      assert.equal(next.playing, false)
+      assert.deepEqual(pollHistory(next), [])
+    }
+    const switched = reduce(state, { type: 'MODE', mode: mode === 'min' ? 'max' : 'min' })
+    assert.equal(switched.frames[0].operation, 'offer')
+    assert.equal(switched.frames[0].message.values.value, heapDefaultOfferValue(switched.mode))
+  }
+})
+
+test('Editing an unstarted offer updates the prepared value; editing a started offer preserves its trace', () => {
+  const initial = createHeapLabState()
+  const edited = reduce(initial, { type: 'EDIT_OFFER', value: -7 })
+  assert.equal(edited.frames[0].message.values.value, -7)
+  assert.deepEqual(values(edited.frames[0].nodes), heapExample)
+  assert.equal(edited.frames.at(-1).nodes[0].value, -7)
+  assert.equal(edited.started, false)
+  assert.equal(initial.frames[0].message.values.value, 1)
+  const playing = reduce(edited, { type: 'PLAY' })
+  const paused = reduce(playing, { type: 'EDIT_OFFER', value: 9 })
+  assert.equal(paused.playing, false)
+  assert.equal(paused.frames, playing.frames, 'Input edits cannot rewrite operation history')
+  const cancelled = reduce(finish(paused), { type: 'CANCEL' })
+  assert.equal(cancelled.frames[0].operation, null, 'Undo explicitly clears selection')
+  assert.equal(cancelled.started, false)
+  assert.deepEqual(values(cancelled.frames[0].nodes), heapExample)
+  assert.equal(reduce(initial, { type: 'EDIT_OFFER', value: NaN }).frames, initial.frames)
+})
 
 function checkFrames(frames) {
   for (let index = 0; index < frames.length; index++) {

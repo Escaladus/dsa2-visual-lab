@@ -9,7 +9,7 @@ import SortingLab from './components/SortingLab.jsx'
 import ComplexityLab from './components/ComplexityLab.jsx'
 import ComplexityQuiz from './components/ComplexityQuiz.jsx'
 import HeapLab from './components/HeapLab.jsx'
-import { handout, handoutSections } from './data/handout.js'
+import LessonReferences from './components/LessonReferences.jsx'
 import { sortingAlgorithms } from './utils/sortingAlgorithms.js'
 import { roadmapIds, topics } from './data/topics.js'
 import { hasPrimaryTraExamples } from './data/traJavaExamples.js'
@@ -69,7 +69,6 @@ function Lesson({ topic, onOpen, exercise }) {
   const { text } = useLanguage()
   const { id } = topic
   const page = text.pages[id]
-  const reference = handoutSections[id]
   const grid = ['trees', 'recursion'].includes(id)
     ? 'cards-3'
     : ['sets-maps', 'graph-apps', 'java-tools'].includes(id)
@@ -83,25 +82,7 @@ function Lesson({ topic, onOpen, exercise }) {
         <h1>{page.title}</h1>
         <p>{page.intro}</p>
       </header>
-      <div className="handout-reference">
-        {reference.supplementary ? (
-          <strong>{text.ui.supplementary}</strong>
-        ) : (
-          <>
-            <strong>{text.ui.handout}</strong>
-            <span>
-              {handout.filename}
-              {handout.author && (
-                <>
-                  {' '}
-                  · {text.ui.materialAuthor}: {handout.author}
-                </>
-              )}{' '}
-              · § {reference.section} · {text.ui.handoutPages} {reference.pages}
-            </span>
-          </>
-        )}
-      </div>
+      <LessonReferences topic={id} />
 
       {id === 'overview' && (
         <div className="roadmap">

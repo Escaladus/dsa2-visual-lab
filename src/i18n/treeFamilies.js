@@ -1,5 +1,6 @@
 export const treeFamilyTranslations = {
   ru: {
+    multiwayLink: 'К 2–3 и 2–3–4 деревьям',
     title: 'Как устроены разные деревья',
     intro:
       'Сначала выбери правило структуры. Число детей, порядок ключей и балансировка определяют разные свойства дерева.',
@@ -29,7 +30,7 @@ export const treeFamilyTranslations = {
         'В min-куче родитель не больше детей. Уровни заполняются слева направо. Минимум в корне доступен за O(1), восстановление после удаления — O(log n).',
       ],
       [
-        'B-дерево и B+ дерево',
+        '2–3, 2–3–4, B-дерево и B+ дерево',
         'Один узел хранит несколько ключей и направляет поиск среди нескольких детей. Все листья на одной глубине. B+ хранит записи в листьях и связывает листья для диапазонного чтения.',
       ],
       [
@@ -109,6 +110,7 @@ export const treeFamilyTranslations = {
     filesLink: 'Посмотреть B-деревья',
   },
   en: {
+    multiwayLink: 'Explore 2–3 and 2–3–4 trees',
     title: 'How different trees are built',
     intro:
       'Start with the structural rule. Child count, key order and balance describe different properties of a tree.',
@@ -138,7 +140,7 @@ export const treeFamilyTranslations = {
         'In a min-heap the parent is no greater than its children. Levels fill from left to right. The root minimum is available in O(1), and restoring the heap after deletion takes O(log n).',
       ],
       [
-        'B-tree and B+ tree',
+        '2–3, 2–3–4, B-tree and B+ tree',
         'Each node holds several keys and directs searches among several children. All leaves have the same depth. B+ keeps records in linked leaves for range access.',
       ],
       [
@@ -219,6 +221,7 @@ export const treeFamilyTranslations = {
     filesLink: 'Explore B-trees',
   },
   fi: {
+    multiwayLink: 'Siirry 2–3- ja 2–3–4-puihin',
     title: 'Miten erilaiset puut rakentuvat',
     intro:
       'Aloita rakenteen säännöstä. Lasten määrä, avainten järjestys ja tasapaino kuvaavat puun eri ominaisuuksia.',
@@ -248,7 +251,7 @@ export const treeFamilyTranslations = {
         'Minimikeossa vanhempi on enintään lastensa suuruinen. Tasot täyttyvät vasemmalta oikealle. Juuren minimi saadaan ajassa O(1), poistamisen jälkeinen korjaus vie O(log n).',
       ],
       [
-        'B-puu ja B+ puu',
+        '2–3-, 2–3–4-, B- ja B+ puut',
         'Solmussa on useita avaimia ja lapsia. Kaikki lehdet ovat samalla syvyydellä. B+ säilyttää tietueet linkitetyissä lehdissä aluehakuja varten.',
       ],
       [

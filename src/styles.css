@@ -1852,6 +1852,7 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
   gap: 14px;
+  margin-top: 20px;
 }
 .heap-structure {
   display: grid;

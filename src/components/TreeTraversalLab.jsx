@@ -107,13 +107,16 @@ export default function TreeTraversalLab() {
             </text>
           )}
           {edges.map(([a, b]) => (
-            <line
-              key={`${a}-${b}`}
-              x1={nodes[a].x}
-              y1={nodes[a].y}
-              x2={nodes[b].x}
-              y2={nodes[b].y}
-            />
+            <g key={`${a}-${b}`}>
+              <line x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} />
+              <text
+                className="tree-edge-label"
+                x={(nodes[a].x + nodes[b].x) / 2 + 3}
+                y={(nodes[a].y + nodes[b].y) / 2}
+              >
+                {nodes[a].left === b ? 'L' : 'R'}
+              </text>
+            </g>
           ))}
           {Object.entries(nodes).map(([k, p]) => (
             <g
@@ -191,6 +194,7 @@ export default function TreeTraversalLab() {
         <button onClick={() => setIndex(0)}>{text.ui.reset}</button>
       </div>
       <p className="recursion-note">{labels.frameNote}</p>
+      <p className="recursion-note">{labels.linkNote}</p>
       <details className="adjacency-box tree-java">
         <summary>{labels.java}</summary>
         <p>{labels.javaNote}</p>

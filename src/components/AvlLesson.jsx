@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { formatMessage } from '../i18n/index.js'
 import { avlTranslations } from '../i18n/avlLesson.js'
+import { traIReferenceTranslations } from '../i18n/traIReferences.js'
 import { avlInorder, avlPresets, avlTrace } from '../utils/avlLesson.js'
 import { bstHeight, bstTrace } from '../utils/bstLesson.js'
 import TreePicture from './TreePicture.jsx'
@@ -53,6 +54,9 @@ export default function AvlLesson() {
     >
       <h3 id="avl-title">{labels.title}</h3>
       <p>{labels.intro}</p>
+      <p className="course-convention-note avl-course-note">
+        {traIReferenceTranslations[language].avlNote}
+      </p>
       <div className="bst-toolbar">
         <label>
           {labels.preset}

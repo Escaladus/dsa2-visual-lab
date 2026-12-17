@@ -1,5 +1,8 @@
 export const heapLessonTranslations = {
   ru: {
+    selectOperation: 'Выбери offer, peek или poll, чтобы увидеть шаги и Java-код этой операции.',
+    offerChanged:
+      'Значение изменено. Нажми offer, чтобы начать новую вставку; отмена возвращает кучу к состоянию перед текущей операцией.',
     counting: 'Что входит в счётчик',
     references: 'Справочные материалы',
     savedResult: 'Сохранено для возврата после восстановления кучи:',
@@ -125,6 +128,9 @@ export const heapLessonTranslations = {
     ],
   },
   en: {
+    selectOperation: 'Choose offer, peek or poll to see that operation’s steps and Java code.',
+    offerChanged:
+      'The value has changed. Press offer to start a new insertion; Undo restores the heap from before the current operation.',
     counting: 'What the counters include',
     references: 'Reference material',
     savedResult: 'Saved to return after restoring the heap:',
@@ -249,6 +255,9 @@ export const heapLessonTranslations = {
     ],
   },
   fi: {
+    selectOperation: 'Valitse offer, peek tai poll nähdäksesi operaation vaiheet ja Java-koodin.',
+    offerChanged:
+      'Arvo on muuttunut. Aloita uusi lisäys painamalla offer; peruminen palauttaa keon nykyistä operaatiota edeltävään tilaan.',
     counting: 'Mitä laskurit sisältävät',
     references: 'Lähteet',
     savedResult: 'Tallennettu palautettavaksi keon korjauksen jälkeen:',

@@ -2,9 +2,11 @@ import { useEffect, useReducer, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { formatMessage } from '../i18n/index.js'
 import { heapLessonTranslations } from '../i18n/heapLesson.js'
+import { traIReferenceTranslations } from '../i18n/traIReferences.js'
 import HeapLesson, { HeapOperationSource } from './HeapLesson.jsx'
 import {
-  createHeapState,
+  createHeapLabState,
+  heapDefaultOfferValue,
   heapLabReducer,
   heapLimit,
   heapValueMin,
@@ -114,7 +116,7 @@ export default function HeapLab() {
   const { text, language } = useLanguage()
   const labels = text.heap
   const lesson = heapLessonTranslations[language]
-  const [state, dispatch] = useReducer(heapLabReducer, undefined, () => createHeapState())
+  const [state, dispatch] = useReducer(heapLabReducer, undefined, () => createHeapLabState())
   const [input, setInput] = useState('1')
   const [invalid, setInvalid] = useState(false)
   const [speed, setSpeed] = useState(800)
@@ -123,7 +125,12 @@ export default function HeapLab() {
   const step = state.frames[state.index]
   const last = state.frames.length - 1
   const canOperate = state.index === last && !state.playing
-  const full = state.frames.at(-1).nodes.length >= heapLimit
+  const full = state.frames[state.started ? last : 0].nodes.length >= heapLimit
+  const offerChanged =
+    step.operation === 'offer' &&
+    (!input.trim() ||
+      !validHeapValue(Number(input)) ||
+      Number(input) !== state.frames[0].message.values.value)
   const active = new Set(step.active)
   const swapping = new Set(step.swapping)
   const priority = [...step.nodes].sort((a, b) =>
@@ -158,9 +165,7 @@ export default function HeapLab() {
 
   function reset(type) {
     setInvalid(false)
-    if (type === 'RESET') {
-      setInput(state.mode === 'min' ? '1' : '10')
-    }
+    setInput(String(heapDefaultOfferValue(state.mode)))
     setSelectedIndex(0)
     dispatch({ type })
   }
@@ -169,7 +174,7 @@ export default function HeapLab() {
     if (mode === state.mode) return
     setInvalid(false)
     setSelectedIndex(0)
-    setInput(mode === 'min' ? '1' : '10')
+    setInput(String(heapDefaultOfferValue(mode)))
     dispatch({ type: 'MODE', mode })
   }
 
@@ -180,6 +185,7 @@ export default function HeapLab() {
       data-mode={state.mode}
       data-step={state.index}
       data-event={step.message.key}
+      data-operation={step.operation ?? ''}
     >
       <h2 id="heap-lab-title">{labels.title}</h2>
       <p className="heap-intro">{labels.intro}</p>
@@ -220,16 +226,37 @@ export default function HeapLab() {
               onChange={event => {
                 setInput(event.target.value)
                 setInvalid(false)
+                dispatch({
+                  type: 'EDIT_OFFER',
+                  value: event.target.value.trim() ? Number(event.target.value) : NaN,
+                })
               }}
             />
-            <button type="submit" className="primary" disabled={full}>
+            <button
+              type="submit"
+              className={step.operation === 'offer' ? 'primary' : ''}
+              aria-pressed={step.operation === 'offer'}
+              disabled={full}
+            >
               {labels.offer}
             </button>
           </div>
         </form>
         <div className="heap-operation-buttons">
-          <button onClick={() => dispatch({ type: 'PEEK' })}>{labels.peek}</button>
-          <button onClick={() => dispatch({ type: 'POLL' })}>{labels.poll}</button>
+          <button
+            aria-pressed={step.operation === 'peek'}
+            className={step.operation === 'peek' ? 'primary' : ''}
+            onClick={() => dispatch({ type: 'PEEK' })}
+          >
+            {labels.peek}
+          </button>
+          <button
+            aria-pressed={step.operation === 'poll'}
+            className={step.operation === 'poll' ? 'primary' : ''}
+            onClick={() => dispatch({ type: 'POLL' })}
+          >
+            {labels.poll}
+          </button>
         </div>
       </div>
       {invalid && (
@@ -238,7 +265,12 @@ export default function HeapLab() {
         </p>
       )}
       {full && <p className="heap-hint">{formatMessage(labels.limit, { max: heapLimit })}</p>}
-      {!canOperate && <p className="heap-hint">{labels.finishHint}</p>}
+      {state.started && !canOperate && <p className="heap-hint">{labels.finishHint}</p>}
+      {offerChanged && (
+        <p className="heap-hint" role="status">
+          {lesson.offerChanged}
+        </p>
+      )}
       <div className="heap-status-row">
         <span className={`heap-invariant ${step.valid ? 'valid' : 'repairing'}`}>
           {step.valid ? labels.invariant : labels.transient}
@@ -276,7 +308,7 @@ export default function HeapLab() {
           min="0"
           max={last}
           value={state.index}
-          disabled={last === 0}
+          disabled={last === 0 || offerChanged}
           onChange={event => dispatch({ type: 'SEEK', index: Number(event.target.value) })}
         />
       </div>
@@ -286,16 +318,19 @@ export default function HeapLab() {
         </button>
         <button
           className="primary"
-          disabled={last === 0}
+          disabled={last === 0 || offerChanged}
           onClick={() => dispatch({ type: 'PLAY' })}
         >
           {state.playing ? text.ui.pause : text.ui.play}
         </button>
-        <button disabled={state.index === last} onClick={() => dispatch({ type: 'NEXT' })}>
+        <button
+          disabled={state.index === last || offerChanged}
+          onClick={() => dispatch({ type: 'NEXT' })}
+        >
           {text.ui.next}
         </button>
         <button
-          disabled={state.index === last}
+          disabled={state.index === last || offerChanged}
           onClick={() => dispatch({ type: 'SEEK', index: last })}
         >
           {labels.finish}
@@ -347,6 +382,9 @@ export default function HeapLab() {
             </div>
             <p className="heap-rule">
               {formatMessage(labels.rule, { relation: state.mode === 'min' ? '≤' : '≥' })}
+            </p>
+            <p className="course-convention-note heap-course-note">
+              {traIReferenceTranslations[language].heapNote}
             </p>
             <div className="heap-index-inspector">
               <h4>{lesson.inspect}</h4>

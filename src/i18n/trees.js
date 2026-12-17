@@ -1,5 +1,7 @@
 export const treeTranslations = {
   ru: {
+    linkNote:
+      'L — левый ребёнок, R — правый. Это различие важно и у единственного ребёнка: одинаковый PRE ещё не означает одинаковые IN и структуру (§3.2 TRA I, стр. 47–48).',
     intro:
       'Рисунок и TraTreeExample.java используют одно дерево BTree<String>. Выберите PRE, IN или POST и следите за моментом обработки каждого узла.',
     example: 'Дерево',
@@ -60,6 +62,8 @@ export const treeTranslations = {
     },
   },
   en: {
+    linkNote:
+      'L means left child and R means right child. This distinction also matters for an only child: equal PRE orders do not imply equal IN orders or structures (TRA I §3.2, pp. 47–48).',
     intro:
       'The drawing and TraTreeExample.java use the same BTree<String>. Choose PRE, IN or POST and follow the point at which each node is processed.',
     example: 'Tree',
@@ -120,6 +124,8 @@ export const treeTranslations = {
     },
   },
   fi: {
+    linkNote:
+      'L tarkoittaa vasenta ja R oikeaa lasta. Ero on tärkeä myös ainoalle lapselle: sama PRE ei tarkoita samaa IN-järjestystä tai rakennetta (TRA I §3.2, s. 47–48).',
     intro:
       'Kuva ja TraTreeExample.java käyttävät samaa BTree<String>-puuta. Valitse PRE, IN tai POST ja seuraa kunkin solmun käsittelyhetkeä.',
     example: 'Puu',

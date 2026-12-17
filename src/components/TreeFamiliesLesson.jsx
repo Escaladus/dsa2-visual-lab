@@ -7,6 +7,8 @@ import download from '../lessons/TraBstLesson.java?url&no-inline'
 import TreePicture from './TreePicture.jsx'
 import AvlLesson from './AvlLesson.jsx'
 import RedBlackLesson from './RedBlackLesson.jsx'
+import MultiwayTreeLesson from './MultiwayTreeLesson.jsx'
+import { TreeCourseAlignment } from './LessonReferences.jsx'
 import './treeFamilies.css'
 
 export default function TreeFamiliesLesson({ onOpen }) {
@@ -48,6 +50,19 @@ export default function TreeFamiliesLesson({ onOpen }) {
     <section className="tree-families" aria-labelledby="tree-families-title">
       <h2 id="tree-families-title">{labels.title}</h2>
       <p>{labels.intro}</p>
+      <button
+        type="button"
+        className="multiway-jump"
+        aria-controls="multiway-lesson"
+        onClick={() => {
+          const heading = document.getElementById('multiway-title')
+          heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+          heading.focus({ preventScroll: true })
+        }}
+      >
+        {labels.multiwayLink} ↓
+      </button>
+      <TreeCourseAlignment />
       <div className="tree-family-catalog">
         {labels.families.map(([title, body]) => (
           <details key={title}>
@@ -236,6 +251,7 @@ export default function TreeFamiliesLesson({ onOpen }) {
       </section>
       <AvlLesson />
       <RedBlackLesson />
+      <MultiwayTreeLesson onOpen={onOpen} />
       <div className="callout-actions">
         <button type="button" onClick={() => onOpen('heap')}>
           {labels.heapLink}

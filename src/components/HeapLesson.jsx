@@ -31,26 +31,33 @@ function arrayTree(values, index = 0) {
 export function HeapOperationSource({ step, initial }) {
   const { language } = useLanguage()
   const labels = heapLessonTranslations[language]
-  const operation = step.operation ?? 'offer'
+  const operation = step.operation
   const method = operationCodes[operation]
   const input = initial.nodes.map(node => node.value).join(',') || '""'
-  const value =
-    operation === 'offer' ? (initial.message.values.value ?? (step.mode === 'min' ? 1 : 10)) : 0
+  const value = operation === 'offer' ? initial.message.values.value : 0
   return (
     <details className="heap-java heap-lesson-details">
       <summary>{labels.javaTitle}</summary>
-      <p>{labels.javaNote}</p>
-      <ExecutionCode
-        code={method.code}
-        line={method.lines[step.message.key]}
-        label={labels.javaTitle}
-      />
+      {method ? (
+        <>
+          <p>{labels.javaNote}</p>
+          <ExecutionCode
+            code={method.code}
+            line={method.lines[step.message.key]}
+            label={labels.javaTitle}
+          />
+        </>
+      ) : (
+        <p>{labels.selectOperation}</p>
+      )}
       <a className="java-download" href={download} download="HeapOperationsLesson.java">
         {labels.download}
       </a>
-      <pre className="code-block" tabIndex={0}>
-        <code>{`javac HeapOperationsLesson.java\njava HeapOperationsLesson ${step.mode} ${input} ${operation} ${value}`}</code>
-      </pre>
+      {method && (
+        <pre className="code-block" tabIndex={0}>
+          <code>{`javac HeapOperationsLesson.java\njava HeapOperationsLesson ${step.mode} ${input} ${operation} ${value}`}</code>
+        </pre>
+      )}
     </details>
   )
 }
